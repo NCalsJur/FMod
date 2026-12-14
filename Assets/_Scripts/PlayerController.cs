@@ -1,10 +1,12 @@
 ﻿using System;
 using UnityEngine;
 using TMPro;
+using FMODUnity;
 
 [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D))]
 public class PlayerController : MonoBehaviour, IPlayerController
 {
+    [SerializeField] private StudioEventEmitter  steps;
     [SerializeField] private ScriptableStats _stats;
     [SerializeField] private LayerMask Interactuable;
     [SerializeField] private LayerMask EnemyLayer; 
@@ -81,6 +83,9 @@ public class PlayerController : MonoBehaviour, IPlayerController
         {
             _frameInput.Move.x = Mathf.Abs(_frameInput.Move.x) < _stats.HorizontalDeadZoneThreshold ? 0 : Mathf.Sign(_frameInput.Move.x);
             _frameInput.Move.y = Mathf.Abs(_frameInput.Move.y) < _stats.VerticalDeadZoneThreshold ? 0 : Mathf.Sign(_frameInput.Move.y);
+
+            steps.Play();
+            //steps.EventInstance.getParameterByName("FloorChange",0);
         }
         if (_frameInput.Move.x != 0f)
         {
