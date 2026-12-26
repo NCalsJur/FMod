@@ -30,3 +30,27 @@ El catálogo de Assets/_Scripts/Audio/Resources/AudioCatalog.asset mantiene las 
 3. La prueba de ejecución es independiente del menú. El 26 de diciembre de 2026 compilamos una copia instrumentada para Windows de 64 bits. Comprobamos la escena inicial, la carga de los bancos, los buses General, Music, Ambience y FX, los 15 eventos y los dos snapshots. Las líneas de tiempo de DynamicMusic, Wind y Chest avanzaron. También iniciamos Pause y liberamos las instancias. Los cinco archivos de StreamingAssets coincidieron byte a byte con los originales de Desktop según SHA-256.
 
 La sonda de prueba se ejecutó solo en la copia. El juego no reproduce esa secuencia al arrancar. La sincronización con las acciones, las zonas y la mezcla en partida se verificará en sus respectivos apartados.
+
+## 2.1. Sonidos del jugador
+
+PlayerAudio está en Sprite, junto al Animator del prefab Player Controller. Se suscribe a las acciones aceptadas por el controlador. El evento de FMOD es event:/Player/Actions. El parámetro PlayerAction usa los valores Jump (0), AirJump (1), Land (2), Slash (3), Roll (4) y Hurt (5). Los dos ataques visuales comparten Slash. Los saltos se distinguen en la rama que consume cada impulso, aunque sus fuerzas coincidan. El aterrizaje exige una salida del suelo y un impacto superior a 2 unidades por segundo.
+
+PlayerController.NotifyDamageTaken() representa un impacto ya confirmado. Se comprobó mediante una llamada directa. La conexión con el enemigo corresponde a 2.2. La apertura de cofres y la recogida de objetos tienen eventos independientes.
+
+### Pasos
+
+Run.anim llama a OnFootstep en los fotogramas 1 y 6. Se exige movimiento horizontal efectivo en el sentido de avance, apoyo físico por debajo del personaje, ausencia de rodada y un peso de al menos 0,5 en la animación. Las paredes y los disparadores no aportan apoyo. El contacto más vertical decide el material. Un objeto sin FootstepSurface queda en silencio.
+
+El componente FootstepSurface del Tilemap usa tierra por defecto. Las regiones se editan en celdas locales en el Inspector. Si varias se solapan, gana la primera. El dibujo del terreno se repite por todo el nivel, por lo que asignamos hierba al bosque, la zona arbolada oriental y la plantación, y piedra al cementerio y la base del pozo. Los tablones, el ascensor y los objetos de madera tienen su propio componente. Para ampliar el nivel, asignar FootstepSurface al objeto con el Collider2D y elegir su material.
+
+Cada apoyo inicia una sola instancia de event:/Steps. FloorChange selecciona Dirt (0), Grass (1), Stone (2) o Wood (3). El banco Desktop expone Speed como parámetro discreto de 0 a 1. Enviamos 1 a partir del 65 % de la velocidad máxima y 0 por debajo. FMOD aplica la curva de tono y la aleatoriedad de cada Multi Instrument. Las variantes y los cambios de tono se editan en FMOD Studio.
+
+### Comprobación
+
+Con SoundScene abierta, ejecutar **Tools > Audio > Validate Player Audio**. Valida también la configuración de 2.0 y revisa el receptor, los dos apoyos, el orden de las etiquetas y la presencia de los cuatro materiales. En una copia cerrada se puede ejecutar con Unity CLI.
+
+~~~powershell
+unity run . --timeout 720 -- -nographics -buildTarget Win64 -executeMethod PruebaSonido.Audio.Editor.PlayerAudioCheck.Validate
+~~~
+
+El 26 de diciembre de 2026 probamos una copia en Windows con entradas programadas y salida de FMOD a WAV. Se registraron las seis acciones, nueve apoyos en cuatro materiales y silencio en reposo, en el aire y durante la rodada para el evento Steps. El intento de tercer salto y las pulsaciones durante la recuperación de ataque y rodada no duplicaron sonidos. La prueba, sus capturas y el registro se conservan en Evidencias 2.1.zip fuera del repositorio. La copia de prueba no forma parte del juego.
