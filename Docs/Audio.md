@@ -94,3 +94,49 @@ unity run . --timeout 720 -- -nographics -buildTarget Win64 -executeMethod Prueb
 ~~~
 
 En partida, recoger las dos manzanas sobre el campamento y verificar un incremento y un sonido por objeto. Pulsar E fuera de alcance y luego varias veces junto a cada cofre. Solo debe oírse la primera apertura de cada uno. En la copia de prueba para Windows se simularon también un contacto sin jugador y dos contactos simultáneos sobre la primera manzana. El WAV, las capturas y el registro de la comprobación están en Evidencias 2.3.zip. La versión normal conserva los controles originales y no incluye la prueba automática.
+
+## 2.4. Sonidos del escenario
+
+El objeto **Environment Audio** de SoundScene contiene los dos componentes de escenario. Ambos tienen como referencia al jugador. La cámara mantiene el StudioListener y el jugador sigue siendo su referencia de atenuación. Al seleccionar el objeto con Gizmos visibles se muestran límites, nombres de zona y anclajes.
+
+### Ambiente y música
+
+EnvironmentAudio consulta la posición mundial XY del jugador. La primera región que lo contiene determina la zona. La zona de partida cubre el espacio restante, incluida la pasarela. El orden permite distinguir los tres pisos del mapa. El volumen de la cueva se evalúa por separado. El rectángulo de la cámara de roca abarca X de −33,8 a −22,55 e Y de −8,8 a −0,5. El bosque superior y el acceso exterior quedan fuera.
+
+| Valor de Zone y MusicZone | Zona | Detalle del Scatter Instrument | Mezcla musical |
+|---|---|---|---|
+| 0 | Inicio | Pinzones | Arpa y flauta, sin tambor |
+| 1 | Bosque | Hojas | Flauta y pizzicato |
+| 2 | Cementerio | Cuervos | Cuerdas, sin flauta ni tambor |
+| 3 | Mercado | Carro | Tambor, arpa y pizzicato |
+| 4 | Plantación | Grillos | Arpa y celesta con percusión |
+| 5 | Pozo | Gotas | Celesta y cuerdas, sin flauta ni tambor |
+
+El componente inicia una instancia persistente de event:/Environment/ZoneAmbience y una de event:/Music/DynamicMusic. Al cambiar de zona, actualiza la etiqueta Zone y el objetivo continuo MusicZone. La primera posición se aplica al arrancar. En las siguientes se respeta Seek. En FMOD Studio las seis curvas de volumen comparten un bucle de 40 segundos. Los seis Scatter y la selección de muestras también se editan en Studio.
+
+Al entrar en la cámara se inicia snapshot:/Cave. Reduce Ambience en 5 dB y ajusta los envíos a Reverb a −14 dB para Ambience y −9 dB para FX. Al salir se detiene con fundido. Al desactivar los componentes se liberan los bucles y el snapshot.
+
+### Emisores 3D
+
+EnvironmentEmitters vincula cada fuente a un Transform y a un desplazamiento en unidades del mundo. En el Inspector se puede añadir un anclaje sin cambiar el código del jugador. FMOD calcula la atenuación y la panorámica.
+
+| Evento | Anclajes | Alcance máximo | Activación |
+|---|---:|---:|---|
+| Campfire | 1 | 10 | Hoguera del inicio |
+| Torch | 5 | 7 | Tres antorchas de la cueva y dos de la pasarela |
+| Well | 1 | 12 | Boca del pozo |
+| Wind | 3 | 18 | Copas de los árboles |
+| Plants | 18 | 6 | Al acercarse a menos de 1,15 unidades. Se rearma al alejarse más de 1,65 |
+| Crickets | 4 | 9 | Llamadas espaciadas entre 3 y 7 segundos tras la primera, dentro del alcance |
+
+Los primeros cuatro eventos se mantienen en bucle. Las antorchas y el viento parten de posiciones distintas de su línea de tiempo para evitar que coincidan las repeticiones.
+
+### Repetir las comprobaciones
+
+Abrir SoundScene y ejecutar **Tools > Audio > Validate Environment Audio**. Incluye los controles de 2.0 a 2.3 y comprueba las referencias, 12 posiciones, las seis etiquetas, la música, el snapshot y los 32 anclajes. Desde la raíz de una copia cerrada se puede ejecutar con Unity CLI.
+
+~~~powershell
+unity run . --timeout 720 -- -nographics -buildTarget Win64 -executeMethod PruebaSonido.Audio.Editor.EnvironmentAudioCheck.Validate
+~~~
+
+Comparar el bosque sobre las lápidas con la cámara inferior y volver a salir. Comprobar la continuidad de la música, la reverberación, los cambios de timbre entre mercado y pozo y el roce de las plantas al entrar y salir. El recorrido de prueba en Windows fijó la posición del jugador en ocho puntos sucesivos, midió los parámetros en cada transición y aisló la hoguera para comparar el mismo fragmento a tres distancias. El registro, las capturas y el WAV se conservan en Evidencias 2.4.zip. La versión normal conserva los controles y la cámara del juego.

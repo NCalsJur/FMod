@@ -2786,6 +2786,232 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3564026850829729314, guid: 0cadafc44435d2649b8aa171d49f61d6, type: 3}
   m_PrefabInstance: {fileID: 258382841}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &273207881
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 273207884}
+  - component: {fileID: 273207883}
+  - component: {fileID: 273207882}
+  m_Layer: 0
+  m_Name: Environment Audio
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &273207882
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 273207881}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4a3222e432429f40a7716897fddc84f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PruebaSonido.Audio.EnvironmentEmitters
+  player: {fileID: 242397967}
+  sources:
+  - kind: 0
+    anchor: {fileID: 70683004}
+    offset: {x: 0, y: 0.5}
+  - kind: 1
+    anchor: {fileID: 1647027835}
+    offset: {x: 0, y: 0.64}
+  - kind: 1
+    anchor: {fileID: 372447962}
+    offset: {x: 0, y: 0.64}
+  - kind: 1
+    anchor: {fileID: 1051375331}
+    offset: {x: 0, y: 0.64}
+  - kind: 1
+    anchor: {fileID: 673815595}
+    offset: {x: 0, y: 0.64}
+  - kind: 1
+    anchor: {fileID: 828796959}
+    offset: {x: 0, y: 0.64}
+  - kind: 2
+    anchor: {fileID: 1526746779}
+    offset: {x: 0, y: 1}
+  - kind: 3
+    anchor: {fileID: 1874254467}
+    offset: {x: 0, y: 2.1}
+  - kind: 3
+    anchor: {fileID: 446363275}
+    offset: {x: 0, y: 2.1}
+  - kind: 3
+    anchor: {fileID: 2002447125}
+    offset: {x: 0, y: 2.1}
+  - kind: 4
+    anchor: {fileID: 1460923602}
+    offset: {x: 0, y: 0.35}
+  - kind: 4
+    anchor: {fileID: 1371404545}
+    offset: {x: 0, y: 0.35}
+  - kind: 4
+    anchor: {fileID: 109835109}
+    offset: {x: 0, y: 0.35}
+  - kind: 4
+    anchor: {fileID: 1771292497}
+    offset: {x: 0, y: 0.35}
+  - kind: 4
+    anchor: {fileID: 943749270}
+    offset: {x: 0, y: 0.35}
+  - kind: 4
+    anchor: {fileID: 210214873}
+    offset: {x: 0, y: 0.35}
+  - kind: 4
+    anchor: {fileID: 644029729}
+    offset: {x: 0, y: 0.35}
+  - kind: 4
+    anchor: {fileID: 22459048}
+    offset: {x: 0, y: 0.35}
+  - kind: 4
+    anchor: {fileID: 914850557}
+    offset: {x: 0, y: 0.35}
+  - kind: 4
+    anchor: {fileID: 1322000620}
+    offset: {x: 0, y: 0.35}
+  - kind: 4
+    anchor: {fileID: 1852732538}
+    offset: {x: 0, y: 0.35}
+  - kind: 4
+    anchor: {fileID: 875642942}
+    offset: {x: 0, y: 0.35}
+  - kind: 4
+    anchor: {fileID: 2119779673}
+    offset: {x: 0, y: 0.35}
+  - kind: 4
+    anchor: {fileID: 1661544701}
+    offset: {x: 0, y: 0.35}
+  - kind: 4
+    anchor: {fileID: 33719032}
+    offset: {x: 0, y: 0.55}
+  - kind: 4
+    anchor: {fileID: 747729006}
+    offset: {x: 0, y: 0.55}
+  - kind: 4
+    anchor: {fileID: 408452572}
+    offset: {x: 0, y: 0.55}
+  - kind: 4
+    anchor: {fileID: 1286625670}
+    offset: {x: 0, y: 0.15}
+  - kind: 5
+    anchor: {fileID: 1852732538}
+    offset: {x: 0, y: 0.2}
+  - kind: 5
+    anchor: {fileID: 1123496609}
+    offset: {x: 0, y: 0.2}
+  - kind: 5
+    anchor: {fileID: 210214873}
+    offset: {x: 0, y: 0.2}
+  - kind: 5
+    anchor: {fileID: 1960202435}
+    offset: {x: 0, y: 0.2}
+--- !u!114 &273207883
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 273207881}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b89a514aef309614299679fcb562bc16, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PruebaSonido.Audio.EnvironmentAudio
+  player: {fileID: 242397967}
+  areas:
+  - zone: 2
+    bounds:
+      serializedVersion: 2
+      x: -40
+      y: -9
+      width: 19
+      height: 8.5
+  - zone: 5
+    bounds:
+      serializedVersion: 2
+      x: -21
+      y: -22
+      width: 22.9
+      height: 13
+  - zone: 4
+    bounds:
+      serializedVersion: 2
+      x: 1.9
+      y: -22
+      width: 24.1
+      height: 14
+  - zone: 4
+    bounds:
+      serializedVersion: 2
+      x: 9.5
+      y: -8
+      width: 3.5
+      height: 5.5
+  - zone: 3
+    bounds:
+      serializedVersion: 2
+      x: -14
+      y: -9
+      width: 23.5
+      height: 6.5
+  - zone: 1
+    bounds:
+      serializedVersion: 2
+      x: -42
+      y: -2.5
+      width: 37
+      height: 20.5
+  - zone: 1
+    bounds:
+      serializedVersion: 2
+      x: 5
+      y: -2.5
+      width: 6
+      height: 20.5
+  - zone: 1
+    bounds:
+      serializedVersion: 2
+      x: 26
+      y: -2.5
+      width: 16
+      height: 20.5
+  - zone: 1
+    bounds:
+      serializedVersion: 2
+      x: -21
+      y: -5
+      width: 7
+      height: 2.5
+  caveBounds:
+    serializedVersion: 2
+    x: -33.8
+    y: -8.8
+    width: 11.25
+    height: 8.3
+--- !u!4 &273207884
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 273207881}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &294187120
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -35411,3 +35637,4 @@ SceneRoots:
   - {fileID: 704901911}
   - {fileID: 537273491}
   - {fileID: 877326221}
+  - {fileID: 273207884}
