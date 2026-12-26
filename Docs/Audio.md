@@ -54,3 +54,27 @@ unity run . --timeout 720 -- -nographics -buildTarget Win64 -executeMethod Prueb
 ~~~
 
 El 26 de diciembre de 2026 probamos una copia en Windows con entradas programadas y salida de FMOD a WAV. Se registraron las seis acciones, nueve apoyos en cuatro materiales y silencio en reposo, en el aire y durante la rodada para el evento Steps. El intento de tercer salto y las pulsaciones durante la recuperación de ataque y rodada no duplicaron sonidos. La prueba, sus capturas y el registro se conservan en Evidencias 2.1.zip fuera del repositorio. La copia de prueba no forma parte del juego.
+
+## 2.2. Sonidos del enemigo
+
+Los cuatro esqueletos tienen un BasicEnemy y un EnemyAudio en el mismo objeto que su Animator. El controlador comunica cada acción aceptada. EnemyAudio usa event:/Enemy/Actions y fija EnemyAction antes de iniciar la instancia en la posición del esqueleto. El evento 3D del banco Gameplay ya contenía Strike (0), Hit (1) y Fall (2). Las muestras y sus variaciones se gestionan en FMOD Studio.
+
+### Ataque y daño al jugador
+
+La detección con la máscara Player mantiene el radio de 2 unidades de la escena. El fotograma 0 de Attack fija la orientación del ataque. El fotograma 5 activa Strike una vez por ciclo. Con 60 muestras por segundo y velocidad 0,2 del estado, el instante previsto es 5 / (60 × 0,2), unos 0,42 s desde el inicio. La velocidad de la animación puede cambiar sin añadir temporizadores al código.
+
+En ese instante se vuelve a consultar el alcance y se comprueba que el jugador siga delante y a la altura del enemigo. Si se cumplen las condiciones, PlayerController.NotifyDamageTaken activa Hurt en el evento del jugador. La esquiva depende de la posición, sin añadir invulnerabilidad ni un sistema de vida al jugador. El sonido de ataque se conserva aunque el arma falle.
+
+### Golpes y muerte
+
+El rayo del jugador llama a BasicEnemy.TakeDamage en el enemigo alcanzado. El impacto interrumpe el ataque que se estaba preparando. Con vida restante se oye Hit. Al agotar la vida solo se oye Fall por parte del enemigo. Se desactiva de inmediato su colisión y se retira el objeto al terminar Death. La instancia de sonido puede terminar después de que desaparezca el personaje.
+
+### Repetir las comprobaciones
+
+Abrir SoundScene y seleccionar **Tools > Audio > Validate Enemy Audio**. Incluye las validaciones anteriores, revisa las etiquetas de EnemyAction, las conexiones de los enemigos, los marcadores de las animaciones y la transición de muerte. Desde la raíz de una copia cerrada también se puede ejecutar con Unity CLI.
+
+~~~powershell
+unity run . --timeout 720 -- -nographics -buildTarget Win64 -executeMethod PruebaSonido.Audio.Editor.EnemyAudioCheck.Validate
+~~~
+
+Para comprobar el resultado en juego, quedarse cerca del primer enemigo dos ciclos, salir del alcance con una rodada durante la preparación del ataque, acercarse desde el lado contrario y atacar cinco veces con X. Escuchar un Hurt por contacto, ninguno al esquivar, cuatro Hit y una sola caída. La prueba automática usó los cuatro enemigos del nivel y desplazó al jugador entre encuentros en una copia para Windows. El registro, las capturas y el WAV se conservan en Evidencias 2.2.zip. La compilación normal no contiene la secuencia de prueba.

@@ -276,10 +276,8 @@ public class PlayerController : MonoBehaviour, IPlayerController
         Vector2 direction = Vector2.right * dir;
 
         RaycastHit2D hit = Physics2D.Raycast(origin, direction, attackRange, EnemyLayer);
-        if (hit.collider != null)
-        {
-            hit.collider.SendMessage("getDamage", attackDamage, SendMessageOptions.DontRequireReceiver);
-        }
+        if (hit.collider && hit.collider.TryGetComponent(out BasicEnemy enemy))
+            enemy.TakeDamage(attackDamage);
 
         Attacked?.Invoke();
     }
