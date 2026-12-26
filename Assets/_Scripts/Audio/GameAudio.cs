@@ -38,15 +38,15 @@ namespace PruebaSonido.Audio
 
         // Only use for finite events. FMOD releases the instance once playback ends.
         public static void PlayOneShot(EventReference sound, Vector3 position,
-            string parameter = null, float value = 0f)
+            string parameter = null, float value = 0f, string secondParameter = null, float secondValue = 0f)
         {
-            var instance = Start(sound, position, parameter, value);
+            var instance = Start(sound, position, parameter, value, secondParameter, secondValue);
             if (instance.isValid()) instance.release();
         }
 
         // The caller owns a persistent instance and must call Stop when finished.
         public static EventInstance Start(EventReference sound, Vector3 position = default,
-            string parameter = null, float value = 0f)
+            string parameter = null, float value = 0f, string secondParameter = null, float secondValue = 0f)
         {
             if (sound.Guid.IsNull)
             {
@@ -68,6 +68,8 @@ namespace PruebaSonido.Audio
             var result = instance.set3DAttributes(RuntimeUtils.To3DAttributes(position));
             if (result == RESULT.OK && !string.IsNullOrEmpty(parameter))
                 result = instance.setParameterByName(parameter, value, true);
+            if (result == RESULT.OK && !string.IsNullOrEmpty(secondParameter))
+                result = instance.setParameterByName(secondParameter, secondValue, true);
             if (result == RESULT.OK) result = instance.start();
             if (result == RESULT.OK) return instance;
 

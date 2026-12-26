@@ -9,10 +9,13 @@ namespace PruebaSonido.Audio
         private enum PlayerAction { Jump = 0, AirJump = 1, Land = 2, Slash = 3, Roll = 4, Hurt = 5 }
         private PlayerController player;
         private bool airborne;
+        private CapsuleCollider2D feet;
+        private readonly ContactPoint2D[] contacts = new ContactPoint2D[8];
 
         private void Awake()
         {
             player = GetComponentInParent<PlayerController>();
+            feet = player.GetComponent<CapsuleCollider2D>();
         }
 
         private void OnEnable()
@@ -45,6 +48,30 @@ namespace PruebaSonido.Audio
             if (grounded && airborne && impact > 2f)
                 Play(PlayerAction.Land);
             airborne = !grounded;
+        }
+
+        // Run frames 1 and 6. Both directions share the same clip in a blend tree.
+        public void OnFootstep(AnimationEvent step)
+        {
+            if (!isActiveAndEnabled || !player.CanStep || step.animatorClipInfo.weight < 0.5f) return;
+
+            int count = feet.GetContacts(contacts);
+            int support = -1;
+            float bestNormal = 0.5f;
+            for (int i = 0; i < count; i++)
+            {
+                if (contacts[i].normal.y <= bestNormal) continue;
+                support = i;
+                bestNormal = contacts[i].normal.y;
+            }
+            if (support < 0) return;
+
+            var hit = contacts[support];
+            var surface = hit.collider.GetComponent<FootstepSurface>();
+            if (!surface) return;
+            var floor = surface.At(hit.point, hit.normal);
+            GameAudio.PlayOneShot(GameAudio.Events.steps, hit.point, "FloorChange", (int)floor,
+                "Speed", player.RunSpeedFraction >= 0.65f ? 1f : 0f);
         }
 
         private void Play(PlayerAction action)

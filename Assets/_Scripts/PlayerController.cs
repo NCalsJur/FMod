@@ -25,6 +25,9 @@ public class PlayerController : MonoBehaviour, IPlayerController
 
     #region Interface
     public Vector2 FrameInput => _frameInput.Move;
+    public bool CanStep => _grounded && !_isDashing && _rb.linearVelocity.y <= 0.1f &&
+                           FrameInput.x * _rb.linearVelocity.x > 0.1f;
+    public float RunSpeedFraction => Mathf.Clamp01(Mathf.Abs(_rb.linearVelocity.x) / _stats.MaxSpeed);
     public event Action<bool, float> GroundedChanged;
     public event Action<bool> Jumped;
     public event Action DamageTaken;
