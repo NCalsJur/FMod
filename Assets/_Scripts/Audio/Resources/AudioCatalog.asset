@@ -1,0 +1,133 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d65262e69f395334f8b1eb824ef0bc06, type: 3}
+  m_Name: AudioCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::PruebaSonido.Audio.AudioCatalog
+  playerActions:
+    Guid:
+      Data1: -1543309721
+      Data2: 1374933178
+      Data3: -1001154636
+      Data4: -753771472
+    Path: event:/Player/Actions
+  steps:
+    Guid:
+      Data1: 1427727127
+      Data2: 1294339954
+      Data3: 894715786
+      Data4: 1710957287
+    Path: event:/Steps
+  enemyActions:
+    Guid:
+      Data1: 1975045332
+      Data2: 1386552317
+      Data3: 1634476467
+      Data4: -1771178804
+    Path: event:/Enemy/Actions
+  pickupCoin:
+    Guid:
+      Data1: -852551588
+      Data2: 1219262777
+      Data3: 1760490680
+      Data4: 1979646733
+    Path: event:/Interactables/PickupCoin
+  chest:
+    Guid:
+      Data1: 240965021
+      Data2: 1351814536
+      Data3: -814713192
+      Data4: -467837002
+    Path: event:/Interactables/Chest
+  zoneAmbience:
+    Guid:
+      Data1: 84090899
+      Data2: 1323113442
+      Data3: 657935534
+      Data4: -568976838
+    Path: event:/Environment/ZoneAmbience
+  campfire:
+    Guid:
+      Data1: -1889614298
+      Data2: 1104517077
+      Data3: -1917387107
+      Data4: -1343212240
+    Path: event:/Environment/Campfire
+  torch:
+    Guid:
+      Data1: 2058290472
+      Data2: 1385491759
+      Data3: 1556327819
+      Data4: -1466166285
+    Path: event:/Environment/Torch
+  well:
+    Guid:
+      Data1: 838784583
+      Data2: 1493734675
+      Data3: 1449994674
+      Data4: -1018395486
+    Path: event:/Environment/Well
+  wind:
+    Guid:
+      Data1: 1878591525
+      Data2: 1442263515
+      Data3: -2008852335
+      Data4: -440101679
+    Path: event:/Environment/Wind
+  plants:
+    Guid:
+      Data1: -780995724
+      Data2: 1479144356
+      Data3: 1565247934
+      Data4: -848322695
+    Path: event:/Environment/Plants
+  crickets:
+    Guid:
+      Data1: -71888924
+      Data2: 1499630124
+      Data3: -364927101
+      Data4: 1181195680
+    Path: event:/Environment/Crickets
+  dynamicMusic:
+    Guid:
+      Data1: -646341605
+      Data2: 1160103448
+      Data3: 130243206
+      Data4: 9754318
+    Path: event:/Music/DynamicMusic
+  openMenu:
+    Guid:
+      Data1: -1388476005
+      Data2: 1443935701
+      Data3: -1088083045
+      Data4: -223223900
+    Path: event:/UI/Open
+  closeMenu:
+    Guid:
+      Data1: 200110225
+      Data2: 1518567559
+      Data3: 308530564
+      Data4: -995355345
+    Path: event:/UI/Close
+  cave:
+    Guid:
+      Data1: 1899256709
+      Data2: 1420339135
+      Data3: 445607582
+      Data4: -178986618
+    Path: snapshot:/Cave
+  pause:
+    Guid:
+      Data1: -1762760713
+      Data2: 1528764567
+      Data3: -758281595
+      Data4: 536947348
+    Path: snapshot:/Pause
