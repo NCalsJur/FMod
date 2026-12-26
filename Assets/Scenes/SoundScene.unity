@@ -5086,10 +5086,6 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1544650614272011792, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
-      propertyPath: steps
-      value: 
-      objectReference: {fileID: 537273493}
-    - target: {fileID: 1544650614272011792, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: pickablesText
       value: 
       objectReference: {fileID: 652212924}
@@ -5137,22 +5133,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player Controller
       objectReference: {fileID: 0}
-    - target: {fileID: 3364427143580482167, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
-      propertyPath: Params.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 3364427143580482167, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
-      propertyPath: Params.Array.data[1].Name
-      value: Speed
-      objectReference: {fileID: 0}
-    - target: {fileID: 3364427143580482167, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
-      propertyPath: Params.Array.data[0].Value
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3364427143580482167, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
-      propertyPath: Params.Array.data[1].Value
-      value: 0
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5163,17 +5143,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 1544650614272011804, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
   m_PrefabInstance: {fileID: 537273491}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &537273493 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3364427143580482167, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
-  m_PrefabInstance: {fileID: 537273491}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 537273492}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioEventEmitter
 --- !u!4 &541799694 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4006423538120568096, guid: 5105ccaacad8d714b94dfb93084fa936, type: 3}

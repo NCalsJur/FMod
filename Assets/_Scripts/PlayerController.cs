@@ -1,12 +1,10 @@
 ﻿using System;
 using UnityEngine;
 using TMPro;
-using FMODUnity;
 
 [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D))]
 public class PlayerController : MonoBehaviour, IPlayerController
 {
-    [SerializeField] private StudioEventEmitter  steps;
     [SerializeField] private ScriptableStats _stats;
     [SerializeField] private LayerMask Interactuable;
     [SerializeField] private LayerMask EnemyLayer; 
@@ -28,7 +26,9 @@ public class PlayerController : MonoBehaviour, IPlayerController
     #region Interface
     public Vector2 FrameInput => _frameInput.Move;
     public event Action<bool, float> GroundedChanged;
-    public event Action Jumped;
+    public event Action<bool> Jumped;
+    public event Action DamageTaken;
+    public void NotifyDamageTaken() => DamageTaken?.Invoke();
     public event Action Dashed;
     public event Action Attacked; 
     #endregion
@@ -83,9 +83,6 @@ public class PlayerController : MonoBehaviour, IPlayerController
         {
             _frameInput.Move.x = Mathf.Abs(_frameInput.Move.x) < _stats.HorizontalDeadZoneThreshold ? 0 : Mathf.Sign(_frameInput.Move.x);
             _frameInput.Move.y = Mathf.Abs(_frameInput.Move.y) < _stats.VerticalDeadZoneThreshold ? 0 : Mathf.Sign(_frameInput.Move.y);
-
-            steps.Play();
-            //steps.EventInstance.getParameterByName("FloorChange",0);
         }
         if (_frameInput.Move.x != 0f)
         {
@@ -175,25 +172,25 @@ public class PlayerController : MonoBehaviour, IPlayerController
 
         if (_grounded || CanUseCoyote)
         {
-            ExecuteJump(_stats.JumpPower);
+            ExecuteJump(_stats.JumpPower, false);
         }
         else if (_remainingJumps > 0)
         {
-            ExecuteJump(_stats.DoubleJumpPower);
+            ExecuteJump(_stats.DoubleJumpPower, true);
             _remainingJumps--;
         }
 
         _jumpToConsume = false;
     }
 
-    private void ExecuteJump(float power)
+    private void ExecuteJump(float power, bool extraJump)
     {
         _endedJumpEarly = false;
         _timeJumpWasPressed = 0;
         _bufferedJumpUsable = false;
         _coyoteUsable = false;
         _frameVelocity.y = power;
-        Jumped?.Invoke();
+        Jumped?.Invoke(extraJump);
     }
     #endregion
 
@@ -330,7 +327,7 @@ public struct FrameInput
 public interface IPlayerController
 {
     event Action<bool, float> GroundedChanged;
-    event Action Jumped;
+    event Action<bool> Jumped;
     event Action Dashed;
     event Action Attacked; 
     Vector2 FrameInput { get; }
