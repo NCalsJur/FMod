@@ -78,3 +78,19 @@ unity run . --timeout 720 -- -nographics -buildTarget Win64 -executeMethod Prueb
 ~~~
 
 Para comprobar el resultado en juego, quedarse cerca del primer enemigo dos ciclos, salir del alcance con una rodada durante la preparación del ataque, acercarse desde el lado contrario y atacar cinco veces con X. Escuchar un Hurt por contacto, ninguno al esquivar, cuatro Hit y una sola caída. La prueba automática usó los cuatro enemigos del nivel y desplazó al jugador entre encuentros en una copia para Windows. El registro, las capturas y el WAV se conservan en Evidencias 2.2.zip. La compilación normal no contiene la secuencia de prueba.
+
+## 2.3. Recolección y apertura de cofres
+
+SoundScene usa 39 instancias del prefab Apple 01. PickableItem descarta contactos ajenos al jugador y confirma la recogida una sola vez, incluso si dos colisiones llegan en el mismo paso de física. El contador conserva la cantidad de cada objeto. PickupAudio escucha Collected en la manzana e inicia event:/Interactables/PickupCoin antes de retirar el objeto. Este evento 2D de 243 ms se reproduce de forma independiente y FMOD libera la instancia al terminar. PlayerController no selecciona ni reproduce sonidos de recogida.
+
+Los dos cofres usan Chest Wooden. Se conserva la acción Submit (E o Intro) y el alcance de 1,8 unidades. El clip Open se reproduce una vez al abrir. En el fotograma 6, a los 0,10 s, la tapa cambia de imagen y el Animator llama a ChestAudio.OnLidOpening. El evento 3D event:/Interactables/Chest parte de la posición del cofre. El estado Opened no vuelve a llamar al método. Abrir el cofre no suma manzanas.
+
+### Comprobación
+
+En SoundScene, ejecutar **Tools > Audio > Validate Collectibles Audio** para validar el contador, los triggers, los componentes de audio, las capas, los eventos y la marca del clip. Incluye las comprobaciones anteriores. Se puede ejecutar desde la raíz de una copia cerrada con Unity CLI.
+
+~~~powershell
+unity run . --timeout 720 -- -nographics -buildTarget Win64 -executeMethod PruebaSonido.Audio.Editor.CollectiblesAudioCheck.Validate
+~~~
+
+En partida, recoger las dos manzanas sobre el campamento y verificar un incremento y un sonido por objeto. Pulsar E fuera de alcance y luego varias veces junto a cada cofre. Solo debe oírse la primera apertura de cada uno. En la copia de prueba para Windows se simularon también un contacto sin jugador y dos contactos simultáneos sobre la primera manzana. El WAV, las capturas y el registro de la comprobación están en Evidencias 2.3.zip. La versión normal conserva los controles originales y no incluye la prueba automática.
