@@ -354,13 +354,35 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6072232795771451288, guid: faa8413b1d9e4cd48ab117de84514e7c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 15147361}
   m_SourcePrefab: {fileID: 100100000, guid: faa8413b1d9e4cd48ab117de84514e7c, type: 3}
 --- !u!4 &15147359 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6072232795771451290, guid: faa8413b1d9e4cd48ab117de84514e7c, type: 3}
   m_PrefabInstance: {fileID: 15147358}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &15147360 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6072232795771451288, guid: faa8413b1d9e4cd48ab117de84514e7c, type: 3}
+  m_PrefabInstance: {fileID: 15147358}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &15147361
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 15147360}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50890eabf2cf4344a95e65f38d463157, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PruebaSonido.Audio.FootstepSurface
+  material: 3
+  regions: []
 --- !u!1001 &21008320
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -607,13 +629,35 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5200783512062404884, guid: a1f406e4f35f14141ad484be5b60197b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 38284912}
   m_SourcePrefab: {fileID: 100100000, guid: a1f406e4f35f14141ad484be5b60197b, type: 3}
 --- !u!4 &38284910 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5200783512062404882, guid: a1f406e4f35f14141ad484be5b60197b, type: 3}
   m_PrefabInstance: {fileID: 38284909}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &38284911 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5200783512062404884, guid: a1f406e4f35f14141ad484be5b60197b, type: 3}
+  m_PrefabInstance: {fileID: 38284909}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &38284912
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 38284911}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50890eabf2cf4344a95e65f38d463157, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PruebaSonido.Audio.FootstepSurface
+  material: 3
+  regions: []
 --- !u!4 &48943928 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6072232795771451290, guid: faa8413b1d9e4cd48ab117de84514e7c, type: 3}
@@ -2605,13 +2649,35 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5200783512062404884, guid: a1f406e4f35f14141ad484be5b60197b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 252145491}
   m_SourcePrefab: {fileID: 100100000, guid: a1f406e4f35f14141ad484be5b60197b, type: 3}
 --- !u!4 &252145489 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5200783512062404882, guid: a1f406e4f35f14141ad484be5b60197b, type: 3}
   m_PrefabInstance: {fileID: 252145488}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &252145490 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5200783512062404884, guid: a1f406e4f35f14141ad484be5b60197b, type: 3}
+  m_PrefabInstance: {fileID: 252145488}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &252145491
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 252145490}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50890eabf2cf4344a95e65f38d463157, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PruebaSonido.Audio.FootstepSurface
+  material: 3
+  regions: []
 --- !u!1 &253082267
 GameObject:
   m_ObjectHideFlags: 0
@@ -2837,8 +2903,16 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6430119279636018801, guid: 6a9ccf5128b7b1349a5a89b136f037a4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1411422862}
   m_SourcePrefab: {fileID: 100100000, guid: 6a9ccf5128b7b1349a5a89b136f037a4, type: 3}
+--- !u!1 &299089290 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6430119279636018801, guid: 6a9ccf5128b7b1349a5a89b136f037a4, type: 3}
+  m_PrefabInstance: {fileID: 299089289}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &301789536 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7529635343020985367, guid: 8dab7379f6c67d9448d4c24d1eace61b, type: 3}
@@ -3266,8 +3340,30 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3520361919269119974, guid: 83d9652edf8102948abc7e6551b4db36, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 336100072}
   m_SourcePrefab: {fileID: 100100000, guid: 83d9652edf8102948abc7e6551b4db36, type: 3}
+--- !u!1 &336100071 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3520361919269119974, guid: 83d9652edf8102948abc7e6551b4db36, type: 3}
+  m_PrefabInstance: {fileID: 336100070}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &336100072
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 336100071}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50890eabf2cf4344a95e65f38d463157, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PruebaSonido.Audio.FootstepSurface
+  material: 2
+  regions: []
 --- !u!1001 &337081029
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3401,8 +3497,30 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3636769508460053178, guid: ed9b63eb6d4c6da4aa6072d86950c741, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 337997631}
   m_SourcePrefab: {fileID: 100100000, guid: ed9b63eb6d4c6da4aa6072d86950c741, type: 3}
+--- !u!1 &337997630 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3636769508460053178, guid: ed9b63eb6d4c6da4aa6072d86950c741, type: 3}
+  m_PrefabInstance: {fileID: 337997629}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &337997631
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 337997630}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50890eabf2cf4344a95e65f38d463157, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PruebaSonido.Audio.FootstepSurface
+  material: 3
+  regions: []
 --- !u!1001 &345041598
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3838,13 +3956,35 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4460813094189888139, guid: be45c7f16746c98428fc87d0d0f34226, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 378842454}
   m_SourcePrefab: {fileID: 100100000, guid: be45c7f16746c98428fc87d0d0f34226, type: 3}
 --- !u!4 &378842452 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4460813094189888138, guid: be45c7f16746c98428fc87d0d0f34226, type: 3}
   m_PrefabInstance: {fileID: 378842451}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &378842453 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4460813094189888139, guid: be45c7f16746c98428fc87d0d0f34226, type: 3}
+  m_PrefabInstance: {fileID: 378842451}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &378842454
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 378842453}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50890eabf2cf4344a95e65f38d463157, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PruebaSonido.Audio.FootstepSurface
+  material: 3
+  regions: []
 --- !u!1001 &379545776
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3900,8 +4040,52 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8880890978935763843, guid: b18dcd3ee86986b469e9cfc64055704c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 379545780}
+    - targetCorrespondingSourceObject: {fileID: 8731064917795236289, guid: b18dcd3ee86986b469e9cfc64055704c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 379545779}
   m_SourcePrefab: {fileID: 100100000, guid: b18dcd3ee86986b469e9cfc64055704c, type: 3}
+--- !u!1 &379545777 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8731064917795236289, guid: b18dcd3ee86986b469e9cfc64055704c, type: 3}
+  m_PrefabInstance: {fileID: 379545776}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &379545778 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8880890978935763843, guid: b18dcd3ee86986b469e9cfc64055704c, type: 3}
+  m_PrefabInstance: {fileID: 379545776}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &379545779
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 379545777}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50890eabf2cf4344a95e65f38d463157, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PruebaSonido.Audio.FootstepSurface
+  material: 3
+  regions: []
+--- !u!114 &379545780
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 379545778}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50890eabf2cf4344a95e65f38d463157, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PruebaSonido.Audio.FootstepSurface
+  material: 2
+  regions: []
 --- !u!1 &390791368
 GameObject:
   m_ObjectHideFlags: 0
@@ -4188,8 +4372,16 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6072232795771451288, guid: faa8413b1d9e4cd48ab117de84514e7c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 440681844}
   m_SourcePrefab: {fileID: 100100000, guid: faa8413b1d9e4cd48ab117de84514e7c, type: 3}
+--- !u!1 &412137414 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6072232795771451288, guid: faa8413b1d9e4cd48ab117de84514e7c, type: 3}
+  m_PrefabInstance: {fileID: 412137413}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &434532540
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4257,6 +4449,20 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6072232795771451290, guid: faa8413b1d9e4cd48ab117de84514e7c, type: 3}
   m_PrefabInstance: {fileID: 412137413}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &440681844
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 412137414}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50890eabf2cf4344a95e65f38d463157, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PruebaSonido.Audio.FootstepSurface
+  material: 3
+  regions: []
 --- !u!1001 &441662380
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5086,10 +5292,6 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1544650614272011792, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
-      propertyPath: steps
-      value: 
-      objectReference: {fileID: 537273493}
-    - target: {fileID: 1544650614272011792, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: pickablesText
       value: 
       objectReference: {fileID: 652212924}
@@ -5137,22 +5339,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player Controller
       objectReference: {fileID: 0}
-    - target: {fileID: 3364427143580482167, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
-      propertyPath: Params.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 3364427143580482167, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
-      propertyPath: Params.Array.data[1].Name
-      value: Speed
-      objectReference: {fileID: 0}
-    - target: {fileID: 3364427143580482167, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
-      propertyPath: Params.Array.data[0].Value
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3364427143580482167, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
-      propertyPath: Params.Array.data[1].Value
-      value: 0
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5163,17 +5349,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 1544650614272011804, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
   m_PrefabInstance: {fileID: 537273491}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &537273493 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3364427143580482167, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
-  m_PrefabInstance: {fileID: 537273491}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 537273492}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioEventEmitter
 --- !u!4 &541799694 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4006423538120568096, guid: 5105ccaacad8d714b94dfb93084fa936, type: 3}
@@ -5238,8 +5413,16 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4460813094189888139, guid: be45c7f16746c98428fc87d0d0f34226, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 909192965}
   m_SourcePrefab: {fileID: 100100000, guid: be45c7f16746c98428fc87d0d0f34226, type: 3}
+--- !u!1 &545197337 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4460813094189888139, guid: be45c7f16746c98428fc87d0d0f34226, type: 3}
+  m_PrefabInstance: {fileID: 545197336}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &545681111
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9039,6 +9222,20 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4460813094189888138, guid: be45c7f16746c98428fc87d0d0f34226, type: 3}
   m_PrefabInstance: {fileID: 545197336}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &909192965
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 545197337}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50890eabf2cf4344a95e65f38d463157, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PruebaSonido.Audio.FootstepSurface
+  material: 3
+  regions: []
 --- !u!1001 &914850556
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9232,6 +9429,7 @@ GameObject:
   - component: {fileID: 934562986}
   - component: {fileID: 934562985}
   - component: {fileID: 934562987}
+  - component: {fileID: 934562988}
   m_Layer: 0
   m_Name: Tilemap
   m_TagString: Untagged
@@ -21388,6 +21586,50 @@ TilemapCollider2D:
   m_MaximumTileChangeCount: 1000
   m_ExtrusionFactor: 0
   m_UseDelaunayMesh: 0
+--- !u!114 &934562988
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 934562983}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50890eabf2cf4344a95e65f38d463157, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PruebaSonido.Audio.FootstepSurface
+  material: 0
+  regions:
+  - cells:
+      x: -37
+      y: 0
+      width: 15
+      height: 2
+    material: 1
+  - cells:
+      x: 28
+      y: -1
+      width: 15
+      height: 2
+    material: 1
+  - cells:
+      x: 0
+      y: -18
+      width: 18
+      height: 3
+    material: 1
+  - cells:
+      x: -34
+      y: -10
+      width: 10
+      height: 3
+    material: 2
+  - cells:
+      x: -14
+      y: -14
+      width: 4
+      height: 1
+    material: 2
 --- !u!1001 &937393130
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -23670,13 +23912,35 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5373330553216305747, guid: 5a4d983acd5452743930759213bf8190, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1080045936}
   m_SourcePrefab: {fileID: 100100000, guid: 5a4d983acd5452743930759213bf8190, type: 3}
 --- !u!4 &1080045934 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5373330553216305745, guid: 5a4d983acd5452743930759213bf8190, type: 3}
   m_PrefabInstance: {fileID: 1080045933}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1080045935 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5373330553216305747, guid: 5a4d983acd5452743930759213bf8190, type: 3}
+  m_PrefabInstance: {fileID: 1080045933}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1080045936
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1080045935}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50890eabf2cf4344a95e65f38d463157, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PruebaSonido.Audio.FootstepSurface
+  material: 3
+  regions: []
 --- !u!1 &1085845299
 GameObject:
   m_ObjectHideFlags: 0
@@ -24071,13 +24335,35 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6930122694965717508, guid: f98d0f39fcc67a34f844abd8a50f2c03, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1116595328}
   m_SourcePrefab: {fileID: 100100000, guid: f98d0f39fcc67a34f844abd8a50f2c03, type: 3}
 --- !u!4 &1116595326 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6930122694965717509, guid: f98d0f39fcc67a34f844abd8a50f2c03, type: 3}
   m_PrefabInstance: {fileID: 1116595325}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1116595327 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6930122694965717508, guid: f98d0f39fcc67a34f844abd8a50f2c03, type: 3}
+  m_PrefabInstance: {fileID: 1116595325}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1116595328
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1116595327}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50890eabf2cf4344a95e65f38d463157, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PruebaSonido.Audio.FootstepSurface
+  material: 3
+  regions: []
 --- !u!1001 &1121041171
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -24385,13 +24671,35 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4460813094189888139, guid: be45c7f16746c98428fc87d0d0f34226, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1134517356}
   m_SourcePrefab: {fileID: 100100000, guid: be45c7f16746c98428fc87d0d0f34226, type: 3}
 --- !u!4 &1134517354 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4460813094189888138, guid: be45c7f16746c98428fc87d0d0f34226, type: 3}
   m_PrefabInstance: {fileID: 1134517353}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1134517355 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4460813094189888139, guid: be45c7f16746c98428fc87d0d0f34226, type: 3}
+  m_PrefabInstance: {fileID: 1134517353}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1134517356
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1134517355}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50890eabf2cf4344a95e65f38d463157, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PruebaSonido.Audio.FootstepSurface
+  material: 3
+  regions: []
 --- !u!1 &1136388271
 GameObject:
   m_ObjectHideFlags: 0
@@ -24795,8 +25103,16 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6430119279636018801, guid: 6a9ccf5128b7b1349a5a89b136f037a4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1165971511}
   m_SourcePrefab: {fileID: 100100000, guid: 6a9ccf5128b7b1349a5a89b136f037a4, type: 3}
+--- !u!1 &1155628382 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6430119279636018801, guid: 6a9ccf5128b7b1349a5a89b136f037a4, type: 3}
+  m_PrefabInstance: {fileID: 1155628381}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1158778751
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -24869,6 +25185,20 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6430119279636018803, guid: 6a9ccf5128b7b1349a5a89b136f037a4, type: 3}
   m_PrefabInstance: {fileID: 1155628381}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1165971511
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1155628382}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50890eabf2cf4344a95e65f38d463157, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PruebaSonido.Audio.FootstepSurface
+  material: 1
+  regions: []
 --- !u!1 &1167467711
 GameObject:
   m_ObjectHideFlags: 0
@@ -25437,13 +25767,35 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5200783512062404884, guid: a1f406e4f35f14141ad484be5b60197b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1218717349}
   m_SourcePrefab: {fileID: 100100000, guid: a1f406e4f35f14141ad484be5b60197b, type: 3}
 --- !u!4 &1218717347 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5200783512062404882, guid: a1f406e4f35f14141ad484be5b60197b, type: 3}
   m_PrefabInstance: {fileID: 1218717346}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1218717348 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5200783512062404884, guid: a1f406e4f35f14141ad484be5b60197b, type: 3}
+  m_PrefabInstance: {fileID: 1218717346}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1218717349
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1218717348}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50890eabf2cf4344a95e65f38d463157, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PruebaSonido.Audio.FootstepSurface
+  material: 3
+  regions: []
 --- !u!1001 &1219544221
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -25559,8 +25911,30 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 796464614721710445, guid: 4c6f7f680d35ecb45bd66603fd0f3516, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1219544223}
   m_SourcePrefab: {fileID: 100100000, guid: 4c6f7f680d35ecb45bd66603fd0f3516, type: 3}
+--- !u!1 &1219544222 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 796464614721710445, guid: 4c6f7f680d35ecb45bd66603fd0f3516, type: 3}
+  m_PrefabInstance: {fileID: 1219544221}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1219544223
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1219544222}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50890eabf2cf4344a95e65f38d463157, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PruebaSonido.Audio.FootstepSurface
+  material: 3
+  regions: []
 --- !u!1001 &1222094330
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -25820,13 +26194,35 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6930122694965717508, guid: f98d0f39fcc67a34f844abd8a50f2c03, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1250754697}
   m_SourcePrefab: {fileID: 100100000, guid: f98d0f39fcc67a34f844abd8a50f2c03, type: 3}
 --- !u!4 &1250754695 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6930122694965717509, guid: f98d0f39fcc67a34f844abd8a50f2c03, type: 3}
   m_PrefabInstance: {fileID: 1250754694}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1250754696 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6930122694965717508, guid: f98d0f39fcc67a34f844abd8a50f2c03, type: 3}
+  m_PrefabInstance: {fileID: 1250754694}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1250754697
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1250754696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50890eabf2cf4344a95e65f38d463157, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PruebaSonido.Audio.FootstepSurface
+  material: 3
+  regions: []
 --- !u!1001 &1251136401
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -26878,8 +27274,30 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5343106954107881206, guid: b78702531cc991540bea14f3518027c2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1366928542}
   m_SourcePrefab: {fileID: 100100000, guid: b78702531cc991540bea14f3518027c2, type: 3}
+--- !u!1 &1366928541 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5343106954107881206, guid: b78702531cc991540bea14f3518027c2, type: 3}
+  m_PrefabInstance: {fileID: 1366928540}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1366928542
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1366928541}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50890eabf2cf4344a95e65f38d463157, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PruebaSonido.Audio.FootstepSurface
+  material: 3
+  regions: []
 --- !u!1001 &1371404544
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -27343,6 +27761,20 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6430119279636018803, guid: 6a9ccf5128b7b1349a5a89b136f037a4, type: 3}
   m_PrefabInstance: {fileID: 299089289}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1411422862
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 299089290}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50890eabf2cf4344a95e65f38d463157, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PruebaSonido.Audio.FootstepSurface
+  material: 1
+  regions: []
 --- !u!1001 &1411965462
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -27464,13 +27896,35 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5373330553216305747, guid: 5a4d983acd5452743930759213bf8190, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1413560526}
   m_SourcePrefab: {fileID: 100100000, guid: 5a4d983acd5452743930759213bf8190, type: 3}
 --- !u!4 &1413560524 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5373330553216305745, guid: 5a4d983acd5452743930759213bf8190, type: 3}
   m_PrefabInstance: {fileID: 1413560523}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1413560525 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5373330553216305747, guid: 5a4d983acd5452743930759213bf8190, type: 3}
+  m_PrefabInstance: {fileID: 1413560523}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1413560526
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1413560525}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50890eabf2cf4344a95e65f38d463157, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PruebaSonido.Audio.FootstepSurface
+  material: 3
+  regions: []
 --- !u!1 &1415245855
 GameObject:
   m_ObjectHideFlags: 0
@@ -29669,8 +30123,30 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6072232795771451288, guid: faa8413b1d9e4cd48ab117de84514e7c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1625262890}
   m_SourcePrefab: {fileID: 100100000, guid: faa8413b1d9e4cd48ab117de84514e7c, type: 3}
+--- !u!1 &1625262889 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6072232795771451288, guid: faa8413b1d9e4cd48ab117de84514e7c, type: 3}
+  m_PrefabInstance: {fileID: 1625262888}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1625262890
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1625262889}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50890eabf2cf4344a95e65f38d463157, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PruebaSonido.Audio.FootstepSurface
+  material: 3
+  regions: []
 --- !u!1001 &1634586702
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -29726,13 +30202,35 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5200783512062404884, guid: a1f406e4f35f14141ad484be5b60197b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1634586705}
   m_SourcePrefab: {fileID: 100100000, guid: a1f406e4f35f14141ad484be5b60197b, type: 3}
 --- !u!4 &1634586703 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5200783512062404882, guid: a1f406e4f35f14141ad484be5b60197b, type: 3}
   m_PrefabInstance: {fileID: 1634586702}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1634586704 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5200783512062404884, guid: a1f406e4f35f14141ad484be5b60197b, type: 3}
+  m_PrefabInstance: {fileID: 1634586702}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1634586705
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1634586704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50890eabf2cf4344a95e65f38d463157, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PruebaSonido.Audio.FootstepSurface
+  material: 3
+  regions: []
 --- !u!1001 &1637064800
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -30165,13 +30663,35 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5373330553216305747, guid: 5a4d983acd5452743930759213bf8190, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1673132997}
   m_SourcePrefab: {fileID: 100100000, guid: 5a4d983acd5452743930759213bf8190, type: 3}
 --- !u!4 &1673132995 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5373330553216305745, guid: 5a4d983acd5452743930759213bf8190, type: 3}
   m_PrefabInstance: {fileID: 1673132994}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1673132996 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5373330553216305747, guid: 5a4d983acd5452743930759213bf8190, type: 3}
+  m_PrefabInstance: {fileID: 1673132994}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1673132997
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1673132996}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50890eabf2cf4344a95e65f38d463157, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PruebaSonido.Audio.FootstepSurface
+  material: 3
+  regions: []
 --- !u!1001 &1686258620
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -32818,8 +33338,30 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6430119279636018801, guid: 6a9ccf5128b7b1349a5a89b136f037a4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1961943395}
   m_SourcePrefab: {fileID: 100100000, guid: 6a9ccf5128b7b1349a5a89b136f037a4, type: 3}
+--- !u!1 &1961943394 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6430119279636018801, guid: 6a9ccf5128b7b1349a5a89b136f037a4, type: 3}
+  m_PrefabInstance: {fileID: 1961943393}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1961943395
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1961943394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50890eabf2cf4344a95e65f38d463157, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PruebaSonido.Audio.FootstepSurface
+  material: 1
+  regions: []
 --- !u!1001 &1964892785
 PrefabInstance:
   m_ObjectHideFlags: 0

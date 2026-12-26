@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 1544650614272011792}
   - component: {fileID: 1544650614272011793}
   - component: {fileID: 1544650614272011794}
-  - component: {fileID: 3364427143580482167}
   m_Layer: 11
   m_Name: Player Controller
   m_TagString: Untagged
@@ -48,7 +47,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f61c64124c8575748994f087b9dc1b8a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  steps: {fileID: 0}
   _stats: {fileID: 11400000, guid: 05e6a06c5af93134ab98ff12e2c27265, type: 2}
   Interactuable:
     serializedVersion: 2
@@ -125,42 +123,6 @@ CapsuleCollider2D:
   m_Offset: {x: -0.14118125, y: 0.4818796}
   m_Size: {x: 0.49367347, y: 0.9637592}
   m_Direction: 0
---- !u!114 &3364427143580482167
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1544650614272011804}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioEventEmitter
-  CollisionTag: 
-  EventReference:
-    Guid:
-      Data1: 1427727127
-      Data2: 1294339954
-      Data3: 894715786
-      Data4: 1710957287
-    Path: event:/Steps
-  Event: 
-  EventPlayTrigger: 0
-  EventStopTrigger: 0
-  AllowFadeout: 1
-  TriggerOnce: 0
-  Preload: 0
-  NonRigidbodyVelocity: 0
-  Params:
-  - Name: FloorChange
-    Value: 0
-    ID:
-      data1: 0
-      data2: 0
-  OverrideAttenuation: 0
-  OverrideMinDistance: 1
-  OverrideMaxDistance: 20
 --- !u!1 &2969068311587289281
 GameObject:
   m_ObjectHideFlags: 0
@@ -24709,6 +24671,7 @@ GameObject:
   - component: {fileID: 2969068313154050965}
   - component: {fileID: 2969068313154050967}
   - component: {fileID: 7349270342650443465}
+  - component: {fileID: 1962210166451025736}
   m_Layer: 11
   m_Name: Sprite
   m_TagString: Untagged
@@ -24812,6 +24775,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1962210166451025736
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2969068313154050964}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c08bba39cea9724282be9d111be0e0e, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PruebaSonido.Audio.PlayerAudio
 --- !u!1 &2969068313184073011
 GameObject:
   m_ObjectHideFlags: 0
