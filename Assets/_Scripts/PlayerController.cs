@@ -160,7 +160,7 @@ public class PlayerController : MonoBehaviour, IPlayerController
     private bool _bufferedJumpUsable;
     private bool _endedJumpEarly;
     private bool _coyoteUsable;
-    private float _timeJumpWasPressed;
+    private float _timeJumpWasPressed = float.NegativeInfinity;
     private int _remainingJumps;
 
     private bool HasBufferedJump => _bufferedJumpUsable && _time < _timeJumpWasPressed + _stats.JumpBuffer;
@@ -189,7 +189,7 @@ public class PlayerController : MonoBehaviour, IPlayerController
     private void ExecuteJump(float power, bool extraJump)
     {
         _endedJumpEarly = false;
-        _timeJumpWasPressed = 0;
+        _timeJumpWasPressed = float.NegativeInfinity;
         _bufferedJumpUsable = false;
         _coyoteUsable = false;
         _frameVelocity.y = power;
