@@ -84,7 +84,7 @@ public class PlayerAnimator : MonoBehaviour
 
     }
 
-    private void OnJumped()
+    private void OnJumped(bool extraJump)
     {
         _anim.SetTrigger(JumpKey);
         _anim.ResetTrigger(GroundedKey);

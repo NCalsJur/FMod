@@ -781,7 +781,9 @@ MonoBehaviour:
   MasterBanks:
   - Master
   Banks:
+  - Environment
   - Gameplay
+  - Music
   BanksToLoad: []
   LiveUpdatePort: 9264
   EnableMemoryTracking: 0
