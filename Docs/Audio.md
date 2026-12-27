@@ -140,3 +140,39 @@ unity run . --timeout 720 -- -nographics -buildTarget Win64 -executeMethod Prueb
 ~~~
 
 Comparar el bosque sobre las lápidas con la cámara inferior y volver a salir. Comprobar la continuidad de la música, la reverberación, los cambios de timbre entre mercado y pozo y el roce de las plantas al entrar y salir. El recorrido de prueba en Windows fijó la posición del jugador en ocho puntos sucesivos, midió los parámetros en cada transición y aisló la hoguera para comparar el mismo fragmento a tres distancias. El registro, las capturas y el WAV se conservan en Evidencias 2.4.zip. La versión normal conserva los controles y la cámara del juego.
+
+## 2.5. Menú de pausa y ajustes de sonido
+
+Pulsar Esc para abrir el menú desde SoundScene. Usar el ratón o las flechas verticales para escoger un canal. Las flechas horizontales ajustan el valor de uno en uno. Con un botón seleccionado, las flechas horizontales alternan entre los dos botones e Intro confirma. Esc y **Continuar** devuelven el control al personaje. **Restablecer** devuelve los cuatro canales al 100 % y deja abierto el menú.
+
+### Mezcla y preferencias
+
+El prefab Assets/Prefabs/PauseAudio/PauseAudioMenu.prefab tiene su propio Canvas escalable de uGUI y comparte el EventSystem de la escena. Su referencia HUD apunta al Canvas de juego. PauseAudioMenu carga los niveles en Awake aunque el panel esté oculto. Cada fila conecta un Slider entero de 0 a 100 y su porcentaje con AudioLevels. El valor dividido entre 100 es la ganancia lineal del bus. El control General se combina con los tres subgrupos.
+
+| Control | Bus de FMOD | Clave de PlayerPrefs |
+|---|---|---|
+| General | bus:/ | PruebaSonido.Volume.General |
+| Música | bus:/Music | PruebaSonido.Volume.Music |
+| Ambiente | bus:/Ambience | PruebaSonido.Volume.Ambience |
+| FX | bus:/FX | PruebaSonido.Volume.FX |
+
+El cambio de valor se escucha de inmediato. Cada modificación actualiza la clave y se escribe en disco al reanudar, perder el foco con el menú abierto o desactivar el componente durante la pausa. El valor predeterminado es 100. Las preferencias conservan el porcentaje del usuario independientemente de los snapshots.
+
+### Pausa de la partida
+
+El menú guarda Time.timeScale, la visibilidad del HUD y la selección. Al abrir fija la escala de tiempo en cero y dispara event:/UI/Open y snapshot:/Pause. PlayerController deja de leer acciones y CameraFollow2D omite el seguimiento con tiempo nulo. La interfaz sigue funcionando y FMOD mantiene la música en marcha con una reducción de 9 dB. Al reanudar en LateUpdate se restaura la escala anterior, se libera Pause con fundido y se reproduce event:/UI/Close. Esto evita que el clic o Intro se use también para atacar o abrir un cofre en ese fotograma. EnvironmentAudio mantiene el control de Cave.
+
+### Repetir las comprobaciones
+
+Abrir SoundScene y seleccionar **Tools > Audio > Validate Pause Audio**. La validación incluye los apartados anteriores y revisa los cuatro controles, sus rutas, porcentajes y navegación, los botones, el sistema de entrada, la interfaz de juego y los eventos de FMOD. En una copia cerrada se puede ejecutar desde la raíz con Unity CLI.
+
+~~~powershell
+unity run . --timeout 720 -- -nographics -buildTarget Win64 -executeMethod PruebaSonido.Audio.Editor.PauseAudioCheck.Validate
+~~~
+
+1. Pulsar Esc en el campamento y comprobar que el personaje se detiene mientras la música continúa atenuada.
+2. Probar General al 0 % y volver a subirlo. Fijar General, Música, Ambiente y FX en 85, 55, 72 y 40 %. Reanudar con Esc.
+3. Repetir dentro de la cámara del cementerio. Al continuar debe recuperar el nivel de música sin perder la reverberación de Cave.
+4. Reiniciar el juego y comprobar que los cuatro controles mantienen sus valores. Pulsar Restablecer y Continuar.
+
+Las pruebas de Windows se hicieron en una copia con teclado y ratón virtuales, salida de FMOD a WAV y claves de prueba independientes. El ejecutable normal usa las claves de la tabla. Evidencias 2.5.zip contiene capturas, audio y registros de ambas ejecuciones.
