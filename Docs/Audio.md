@@ -176,3 +176,7 @@ unity run . --timeout 720 -- -nographics -buildTarget Win64 -executeMethod Prueb
 4. Reiniciar el juego y comprobar que los cuatro controles mantienen sus valores. Pulsar Restablecer y Continuar.
 
 Las pruebas de Windows se hicieron en una copia con teclado y ratón virtuales, salida de FMOD a WAV y claves de prueba independientes. El ejecutable normal usa las claves de la tabla. Evidencias 2.5.zip contiene capturas, audio y registros de ambas ejecuciones.
+
+## Revisión final
+
+[Resultados por requisito, verificación de los bancos y prueba conjunta en Windows](RevisionFinal.md)
