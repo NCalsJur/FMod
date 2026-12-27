@@ -13,7 +13,7 @@ public class CameraFollow2D : MonoBehaviour
 
     void LateUpdate()
     {
-        if (target == null)
+        if (target == null || Time.deltaTime == 0f)
             return;
 
         Vector3 targetPosition = target.position + offset;
