@@ -67,6 +67,7 @@ public class PlayerController : MonoBehaviour, IPlayerController
 
     private void Update()
     {
+        if (Time.timeScale == 0f) return;
         _time += Time.deltaTime;
         GatherInput();
     }
