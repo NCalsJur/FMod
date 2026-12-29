@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace PruebaSonido.Audio
 {
-    // Lives on the Animator so Run can send its contact frames directly.
+    // El Animator envía los apoyos del clip Run a este componente.
     [DisallowMultipleComponent, RequireComponent(typeof(Animator))]
     public sealed class PlayerAudio : MonoBehaviour
     {
@@ -44,34 +44,40 @@ namespace PruebaSonido.Audio
 
         private void OnGroundChanged(bool grounded, float impact)
         {
-            // The first detection at spawn and tiny changes of support are silent.
+            // El primer contacto y los pequeños desniveles no son aterrizajes.
             if (grounded && airborne && impact > 2f)
                 Play(PlayerAction.Land);
             airborne = !grounded;
         }
 
-        // Run frames 1 and 6. Both directions share the same clip in a blend tree.
+        // Run marca los apoyos en los fotogramas 1 y 6. Al mezclar direcciones solo cuenta el clip dominante.
         public void OnFootstep(AnimationEvent step)
         {
             if (!isActiveAndEnabled || !player.CanStep || step.animatorClipInfo.weight < 0.5f) return;
 
+            if (!TryGetGroundContact(out var hit)) return;
+            var surface = hit.collider.GetComponent<FootstepSurface>();
+            if (!surface) return;
+
+            var floor = surface.At(hit.point, hit.normal);
+            GameAudio.PlayFootstep(hit.point, floor, player.RunSpeedFraction >= 0.65f);
+        }
+
+        private bool TryGetGroundContact(out ContactPoint2D hit)
+        {
+            // Si el jugador toca una pared y el suelo, elegimos el apoyo más vertical.
+            hit = default;
             int count = feet.GetContacts(contacts);
-            int support = -1;
             float bestNormal = 0.5f;
+            bool found = false;
             for (int i = 0; i < count; i++)
             {
                 if (contacts[i].normal.y <= bestNormal) continue;
-                support = i;
-                bestNormal = contacts[i].normal.y;
+                hit = contacts[i];
+                bestNormal = hit.normal.y;
+                found = true;
             }
-            if (support < 0) return;
-
-            var hit = contacts[support];
-            var surface = hit.collider.GetComponent<FootstepSurface>();
-            if (!surface) return;
-            var floor = surface.At(hit.point, hit.normal);
-            GameAudio.PlayOneShot(GameAudio.Events.steps, hit.point, "FloorChange", (int)floor,
-                "Speed", player.RunSpeedFraction >= 0.65f ? 1f : 0f);
+            return found;
         }
 
         private void Play(PlayerAction action)

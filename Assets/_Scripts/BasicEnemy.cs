@@ -36,7 +36,7 @@ public class BasicEnemy : MonoBehaviour
         if (Health > 0) enemyAnimator.SetBool(Attacking, FindPlayer() != null);
     }
 
-    // Attack frame 0. Keep this direction for the entire swing.
+    // El esqueleto mantiene la dirección que eligió al iniciar el ataque.
     public void OnAttackWindup()
     {
         if (Health <= 0 || !isActiveAndEnabled) return;
@@ -45,7 +45,7 @@ public class BasicEnemy : MonoBehaviour
         if (armed) sprite.flipX = target.bounds.center.x < transform.position.x;
     }
 
-    // Attack frame 5. A missed swing is audible, but only a confirmed hit hurts.
+    // Fotograma 5. La espada suena incluso si el jugador esquiva el golpe.
     public void OnAttackImpact()
     {
         if (!armed || Health <= 0 || !isActiveAndEnabled) return;
@@ -53,14 +53,18 @@ public class BasicEnemy : MonoBehaviour
         Struck?.Invoke();
 
         var target = FindPlayer();
-        if (!target) return;
-        var bounds = target.bounds;
-        float direction = sprite.flipX ? -1f : 1f;
-        if ((bounds.center.x - transform.position.x) * direction <= 0f) return;
-        if (bounds.min.y > body.bounds.max.y || bounds.max.y < body.bounds.min.y) return;
+        if (!target || !CanHit(target.bounds)) return;
 
         var player = target.GetComponentInParent<PlayerController>();
         if (player && player.isActiveAndEnabled) player.NotifyDamageTaken();
+    }
+
+    private bool CanHit(Bounds target)
+    {
+        float direction = sprite.flipX ? -1f : 1f;
+        bool inFront = (target.center.x - transform.position.x) * direction > 0f;
+        bool sameHeight = target.min.y <= body.bounds.max.y && target.max.y >= body.bounds.min.y;
+        return inFront && sameHeight;
     }
 
     public void TakeDamage(int damage)
@@ -75,7 +79,7 @@ public class BasicEnemy : MonoBehaviour
             return;
         }
 
-        // Death replaces the ordinary hit. Stop blocking the player immediately.
+        // La muerte sustituye al sonido de daño y deja libre el paso.
         body.enabled = false;
         enemyAnimator.SetBool(Attacking, false);
         enemyAnimator.ResetTrigger(Hurt);
@@ -83,7 +87,7 @@ public class BasicEnemy : MonoBehaviour
         Died?.Invoke();
     }
 
-    // Last event of the non-looping Death clip.
+    // El último fotograma de Death permite retirar al enemigo.
     public void OnDeathFinished()
     {
         if (Health == 0) Destroy(gameObject);

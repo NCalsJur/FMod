@@ -13,7 +13,7 @@ namespace PruebaSonido.Audio
 
         private void Play()
         {
-            // The one-shot belongs to FMOD and outlives the collected object.
+            // FMOD termina de reproducir el sonido aunque la manzana ya no esté en escena.
             GameAudio.PlayOneShot(GameAudio.Events.pickupCoin, transform.position);
         }
     }
