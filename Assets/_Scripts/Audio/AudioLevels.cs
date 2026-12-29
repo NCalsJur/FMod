@@ -3,9 +3,10 @@ using UnityEngine;
 
 namespace PruebaSonido.Audio
 {
-    // Save the user's gain, never the temporary mix produced by snapshots.
+    // Guardamos el porcentaje elegido incluso si un snapshot atenúa el bus.
     public static class AudioLevels
     {
+        public const int MaxPercent = 100;
         public enum Channel { General, Music, Ambience, FX }
 
         public static string Path(Channel channel)
@@ -24,23 +25,24 @@ namespace PruebaSonido.Audio
 
         public static int Load(Channel channel)
         {
-            int value = Mathf.Clamp(PlayerPrefs.GetInt(Key(channel), 100), 0, 100);
-            Apply(channel, value);
-            return value;
+            return Apply(channel, PlayerPrefs.GetInt(Key(channel), MaxPercent));
         }
 
         public static void Set(Channel channel, int percent)
         {
-            percent = Mathf.Clamp(percent, 0, 100);
-            Apply(channel, percent);
+            percent = Apply(channel, percent);
             PlayerPrefs.SetInt(Key(channel), percent);
         }
 
-        private static void Apply(Channel channel, int percent)
+        public static void Save() => PlayerPrefs.Save();
+
+        private static int Apply(Channel channel, int percent)
         {
-            var result = RuntimeManager.GetBus(Path(channel)).setVolume(percent * .01f);
+            percent = Mathf.Clamp(percent, 0, MaxPercent);
+            var result = RuntimeManager.GetBus(Path(channel)).setVolume(percent / (float)MaxPercent);
             if (result != FMOD.RESULT.OK)
                 Debug.LogError($"Could not set volume for {channel}: {result}");
+            return percent;
         }
     }
 }

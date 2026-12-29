@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 namespace PruebaSonido.Audio
 {
-    // Read Escape before the player gathers input. Resume after UI clicks have been consumed.
+    // Leemos Esc antes del jugador para que la pausa bloquee la entrada de ese fotograma.
     [DefaultExecutionOrder(-150)]
     [DisallowMultipleComponent]
     public sealed class PauseAudioMenu : MonoBehaviour
@@ -47,10 +47,17 @@ namespace PruebaSonido.Audio
         private bool hudWasEnabled, resumeRequested;
         public bool IsOpen { get; private set; }
 
+        private bool HasValidControls()
+        {
+            if (!overlay || !hud || !resume || !reset || rows == null || rows.Length != 4) return false;
+            foreach (var row in rows)
+                if (row == null || !row.slider || !row.percentage) return false;
+            return true;
+        }
+
         private void Awake()
         {
-            if (!overlay || !hud || !resume || !reset || rows == null || rows.Length != 4 ||
-                System.Array.Exists(rows, row => row == null || !row.slider || !row.percentage))
+            if (!HasValidControls())
             {
                 Debug.LogError("Check PauseAudioMenu references.", this);
                 enabled = false;
@@ -79,25 +86,29 @@ namespace PruebaSonido.Audio
             hudWasEnabled = hud.enabled;
             hud.enabled = false;
             overlay.SetActive(true);
-            var events = EventSystem.current;
-            if (events)
-            {
-                previousSelection = events.currentSelectedGameObject;
-                events.SetSelectedGameObject(rows[0].slider.gameObject);
-            }
+            FocusFirstSlider();
             snapshot = GameAudio.Start(GameAudio.Events.pause);
             GameAudio.PlayOneShot(GameAudio.Events.openMenu, default);
         }
 
+        private void FocusFirstSlider()
+        {
+            var events = EventSystem.current;
+            if (!events) return;
+            previousSelection = events.currentSelectedGameObject;
+            events.SetSelectedGameObject(rows[0].slider.gameObject);
+        }
+
         public void ResetLevels()
         {
-            foreach (var row in rows) row.slider.value = 100;
+            foreach (var row in rows) row.slider.value = AudioLevels.MaxPercent;
         }
 
         public void RequestResume() => resumeRequested = IsOpen;
 
         private void LateUpdate()
         {
+            // Al cerrar después de procesar la interfaz, el clic en Continuar no lanza un ataque.
             if (resumeRequested) Close(true);
         }
 
@@ -111,12 +122,12 @@ namespace PruebaSonido.Audio
             if (EventSystem.current) EventSystem.current.SetSelectedGameObject(previousSelection);
             GameAudio.Stop(ref snapshot, playSound);
             if (playSound) GameAudio.PlayOneShot(GameAudio.Events.closeMenu, default);
-            PlayerPrefs.Save();
+            AudioLevels.Save();
         }
 
         private void OnApplicationFocus(bool focused)
         {
-            if (!focused && IsOpen) PlayerPrefs.Save();
+            if (!focused && IsOpen) AudioLevels.Save();
         }
 
         private void OnDisable() => Close(false);
