@@ -5,6 +5,7 @@ using UnityEditor;
 using UnityEditor.Animations;
 using UnityEngine;
 using Object = UnityEngine.Object;
+using static PruebaSonido.Audio.Editor.AudioChecks;
 
 namespace PruebaSonido.Audio.Editor
 {
@@ -13,14 +14,14 @@ namespace PruebaSonido.Audio.Editor
         [MenuItem("Tools/Audio/Validate Collectibles Audio")]
         public static void Validate()
         {
-            EnemyAudioCheck.Validate();
+            RequireScene();
             var events = GameAudio.Events;
             var pickup = EventManager.EventFromGUID(events.pickupCoin.Guid);
             var chest = EventManager.EventFromGUID(events.chest.Guid);
             Require(pickup.IsOneShot && !pickup.Is3D && pickup.Length > 0, "Check the 2D pickup one-shot.");
             Require(chest.IsOneShot && chest.Is3D && chest.Length > 0, "Check the 3D chest one-shot.");
 
-            var player = Object.FindFirstObjectByType<PlayerController>();
+            var player = RequirePlayer();
             var playerData = new SerializedObject(player);
             Require(playerData.FindProperty("pickablesText").objectReferenceValue, "Connect the pickup counter.");
             int interactables = playerData.FindProperty("Interactuable").intValue;
@@ -59,11 +60,6 @@ namespace PruebaSonido.Audio.Editor
 
             Debug.Log($"Collectibles audio validated: {items.Length} pickups, {chests.Length} chests, " +
                 $"PickupCoin {pickup.Length} ms, Chest {chest.Length} ms.");
-        }
-
-        private static void Require(bool ok, string message)
-        {
-            if (!ok) throw new InvalidOperationException(message);
         }
     }
 }
