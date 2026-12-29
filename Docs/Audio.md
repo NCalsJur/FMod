@@ -1,5 +1,15 @@
 # Audio de SoundScene
 
+## Comprobar el audio
+
+Abre SoundScene y selecciona **Tools > Audio > Validate All Audio** para ejecutar las seis pruebas. Cada opción individual revisa solo su apartado. Si falla una referencia de personaje, comprueba primero la escena y el catálogo con **Validate SoundScene**.
+
+Desde una copia cerrada del proyecto puedes ejecutar la misma revisión con Unity CLI.
+
+```text
+unity run . --timeout 720 -- -nographics -buildTarget Win64 -executeMethod PruebaSonido.Audio.Editor.AudioChecks.ValidateAll
+```
+
 ## Punto de partida del apartado 2.0
 
 En la revisión de 374a8e5, Unity 6000.3.28f1 tenía FMOD for Unity 2.03.15 y el audio nativo desactivado. El prefab Player Controller mantenía un AudioSource sin clip en Visual. La cámara tenía un StudioListener sin objeto de atenuación. La única escena jugable era SoundScene, pero la compilación apuntaba a SampleScene.
@@ -16,7 +26,7 @@ En la revisión de 374a8e5, Unity 6000.3.28f1 tenía FMOD for Unity 2.03.15 y el
 
 La cámara conserva el único StudioListener. Su Attenuation Object apunta al jugador para que la distancia a cada emisor se mida desde el personaje, incluso cuando la cámara se aleje.
 
-El catálogo de Assets/_Scripts/Audio/Resources/AudioCatalog.asset mantiene las referencias de FMOD por GUID. En el espacio de nombres PruebaSonido.Audio, GameAudio.Events da acceso al catálogo. Para un efecto breve se usa GameAudio.PlayOneShot. Para música, bucles y snapshots se conserva la instancia que devuelve GameAudio.Start y se llama a GameAudio.Stop(ref instancia) al terminar. La posición y el parámetro opcional se aplican antes del inicio. Si se mueve el emisor, el código que conserve la instancia deberá actualizar su posición.
+El catálogo de Assets/_Scripts/Audio/Resources/AudioCatalog.asset mantiene las referencias de FMOD por GUID. En el espacio de nombres PruebaSonido.Audio, GameAudio.Events da acceso al catálogo. Para un efecto breve se usa GameAudio.PlayOneShot. GameAudio.PlayFootstep envía el material y la velocidad antes de iniciar la pisada. Para música, bucles y snapshots se conserva la instancia que devuelve GameAudio.Start y se llama a GameAudio.Stop(ref instancia) al terminar. La posición y el parámetro opcional se aplican antes del inicio. Si se mueve el emisor, el código que conserve la instancia deberá actualizar su posición.
 
 ## Repetir la verificación de 2.0.6
 
@@ -47,7 +57,7 @@ Cada apoyo inicia una sola instancia de event:/Steps. FloorChange selecciona Dir
 
 ### Comprobación
 
-Con SoundScene abierta, ejecutar **Tools > Audio > Validate Player Audio**. Valida también la configuración de 2.0 y revisa el receptor, los dos apoyos, el orden de las etiquetas y la presencia de los cuatro materiales. En una copia cerrada se puede ejecutar con Unity CLI.
+Con SoundScene abierta, ejecutar **Tools > Audio > Validate Player Audio**. Revisa el receptor, los dos apoyos, el orden de las etiquetas y la presencia de los cuatro materiales. En una copia cerrada se puede ejecutar con Unity CLI.
 
 ~~~powershell
 unity run . --timeout 720 -- -nographics -buildTarget Win64 -executeMethod PruebaSonido.Audio.Editor.PlayerAudioCheck.Validate
@@ -71,7 +81,7 @@ El rayo del jugador llama a BasicEnemy.TakeDamage en el enemigo alcanzado. El im
 
 ### Repetir las comprobaciones
 
-Abrir SoundScene y seleccionar **Tools > Audio > Validate Enemy Audio**. Incluye las validaciones anteriores, revisa las etiquetas de EnemyAction, las conexiones de los enemigos, los marcadores de las animaciones y la transición de muerte. Desde la raíz de una copia cerrada también se puede ejecutar con Unity CLI.
+Abrir SoundScene y seleccionar **Tools > Audio > Validate Enemy Audio**. Revisa las etiquetas de EnemyAction, las conexiones de los enemigos, los marcadores de las animaciones y la transición de muerte. Desde la raíz de una copia cerrada también se puede ejecutar con Unity CLI.
 
 ~~~powershell
 unity run . --timeout 720 -- -nographics -buildTarget Win64 -executeMethod PruebaSonido.Audio.Editor.EnemyAudioCheck.Validate
@@ -87,7 +97,7 @@ Los dos cofres usan Chest Wooden. Se conserva la acción Submit (E o Intro) y el
 
 ### Comprobación
 
-En SoundScene, ejecutar **Tools > Audio > Validate Collectibles Audio** para validar el contador, los triggers, los componentes de audio, las capas, los eventos y la marca del clip. Incluye las comprobaciones anteriores. Se puede ejecutar desde la raíz de una copia cerrada con Unity CLI.
+En SoundScene, ejecutar **Tools > Audio > Validate Collectibles Audio** para validar el contador, los triggers, los componentes de audio, las capas, los eventos y la marca del clip. Se puede ejecutar desde la raíz de una copia cerrada con Unity CLI.
 
 ~~~powershell
 unity run . --timeout 720 -- -nographics -buildTarget Win64 -executeMethod PruebaSonido.Audio.Editor.CollectiblesAudioCheck.Validate
@@ -133,7 +143,7 @@ Los primeros cuatro eventos se mantienen en bucle. Las antorchas y el viento par
 
 ### Repetir las comprobaciones
 
-Abrir SoundScene y ejecutar **Tools > Audio > Validate Environment Audio**. Incluye los controles de 2.0 a 2.3 y comprueba las referencias, 12 posiciones, las seis etiquetas, la música, el snapshot y los 32 anclajes. Desde la raíz de una copia cerrada se puede ejecutar con Unity CLI.
+Abrir SoundScene y ejecutar **Tools > Audio > Validate Environment Audio**. Comprueba las referencias, 12 posiciones, las seis etiquetas, la música, el snapshot y los 32 anclajes. Desde la raíz de una copia cerrada se puede ejecutar con Unity CLI.
 
 ~~~powershell
 unity run . --timeout 720 -- -nographics -buildTarget Win64 -executeMethod PruebaSonido.Audio.Editor.EnvironmentAudioCheck.Validate
@@ -164,7 +174,7 @@ El menú guarda Time.timeScale, la visibilidad del HUD y la selección. Al abrir
 
 ### Repetir las comprobaciones
 
-Abrir SoundScene y seleccionar **Tools > Audio > Validate Pause Audio**. La validación incluye los apartados anteriores y revisa los cuatro controles, sus rutas, porcentajes y navegación, los botones, el sistema de entrada, la interfaz de juego y los eventos de FMOD. En una copia cerrada se puede ejecutar desde la raíz con Unity CLI.
+Abrir SoundScene y seleccionar **Tools > Audio > Validate Pause Audio**. La validación revisa los cuatro controles, sus rutas, porcentajes y navegación, los botones, el sistema de entrada, la interfaz de juego y los eventos de FMOD. En una copia cerrada se puede ejecutar desde la raíz con Unity CLI.
 
 ~~~powershell
 unity run . --timeout 720 -- -nographics -buildTarget Win64 -executeMethod PruebaSonido.Audio.Editor.PauseAudioCheck.Validate
@@ -180,3 +190,13 @@ Las pruebas de Windows se hicieron en una copia con teclado y ratón virtuales, 
 ## Revisión final
 
 [Resultados por requisito, verificación de los bancos y prueba conjunta en Windows](RevisionFinal.md)
+
+## Cambios de la versión 1.1.0
+
+- El personaje elige la superficie a partir de la normal de contacto. La elección de la muestra y la variación del tono se mantienen en FMOD.
+- El sonido del ataque se dispara al mover el arma. CanHit verifica la dirección y el solapamiento vertical antes de avisar al jugador.
+- Las distancias de activación y rearme de las plantas se distinguen de la distancia de escucha de los grillos. La zona musical y la entrada a la cueva se actualizan por separado.
+- AudioLevels se ocupa de los límites, la ganancia y el guardado. La interfaz mantiene el cierre al final del fotograma.
+- Las pruebas de editor comparten la apertura de la escena y las comprobaciones básicas. Se pueden ejecutar por separado o desde el menú general.
+
+El desarrollo de la integración, la revisión de código, las pruebas automatizadas y la documentación contaron con asistencia de Codex. La memoria detalla la procedencia de los recursos, la composición y el uso de Sound.
