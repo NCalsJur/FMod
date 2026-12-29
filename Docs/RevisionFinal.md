@@ -29,3 +29,11 @@ La señal estéreo de 48 kHz duró 67,19 s. FFmpeg midió −22,7 LUFS integrado
 La primera prueba leía MusicZone a los 190 ms, cuando el cambio ya había terminado. Al leer cada fotograma se observaron las cinco transiciones. Se corrigió el muestreo de la prueba. El juego y los bancos permanecieron intactos.
 
 El ensayo usó una copia con entradas simuladas, posiciones controladas, claves de preferencias independientes y grabación a WAV. La compilación normal se hizo desde una extracción limpia de Git con los bancos reconstruidos. El proyecto editable de FMOD se conserva fuera de Git. La etiqueta de Unity por sí sola no incluye esos recursos ni los archivos de entrega.
+
+## Revisión de la versión 1.1.0
+
+El 29 de diciembre de 2026 repetimos el recorrido programado en Windows y el reinicio con claves de prueba independientes. Pasaron 74 comprobaciones durante la partida y 19 al reiniciar. Se activaron los 15 eventos y ambos snapshots. Se mantuvo una única instancia de música durante los cambios de zona y se recuperaron los cuatro volúmenes.
+
+En cuatro ejecuciones adicionales pasaron 14 comprobaciones del jugador, 14 de combate, 21 de recogidas y cofres y 44 del escenario. Incluimos la esquiva, los contactos simultáneos, la salida de la cueva y la liberación de instancias. En el editor se ejecutó primero Validate Pause Audio de forma aislada y después Validate All Audio. La segunda opción completó los seis grupos de pruebas.
+
+La grabación de 67,73 s dio −22,8 LUFS y un pico real de −7,1 dBTP, sin saturación. La compilación normal de Windows x64 se hizo desde una extracción limpia. Las pruebas programadas y la captura de audio solo se habilitaron en copias de trabajo. El ejecutable normal se comprobó también con la ventana activada mediante eventos simulados de Windows. Esta revisión no equivale a una partida manual ni a una prueba en otro equipo.
