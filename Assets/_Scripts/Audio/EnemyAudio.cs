@@ -28,7 +28,7 @@ namespace PruebaSonido.Audio
         private void OnHit() => Play(EnemyAction.Hit);
         private void OnFall() => Play(EnemyAction.Fall);
 
-        // A detached one-shot lets the bones finish sounding after the sprite disappears.
+        // El sonido de los huesos puede terminar aunque desaparezca el esqueleto.
         private void Play(EnemyAction action)
         {
             GameAudio.PlayOneShot(GameAudio.Events.enemyActions, transform.position,

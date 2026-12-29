@@ -5,6 +5,7 @@ using UnityEditor;
 using UnityEditor.Animations;
 using UnityEngine;
 using Object = UnityEngine.Object;
+using static PruebaSonido.Audio.Editor.AudioChecks;
 
 namespace PruebaSonido.Audio.Editor
 {
@@ -13,14 +14,14 @@ namespace PruebaSonido.Audio.Editor
         [MenuItem("Tools/Audio/Validate Enemy Audio")]
         public static void Validate()
         {
-            PlayerAudioCheck.Validate();
+            RequireScene();
             var sound = EventManager.EventFromGUID(GameAudio.Events.enemyActions.Guid);
             Require(sound.Is3D && sound.IsOneShot, "Enemy actions must be 3D one-shots.");
             var action = sound.LocalParameters.Single(p => p.Name == "EnemyAction");
             Require(action.Labels.SequenceEqual(new[] { "Strike", "Hit", "Fall" }),
                 "EnemyAction labels do not match EnemyAudio.");
 
-            var player = Object.FindFirstObjectByType<PlayerController>();
+            var player = RequirePlayer();
             var enemies = Object.FindObjectsByType<BasicEnemy>(FindObjectsSortMode.None);
             Require(enemies.Length > 0, "No enemies in SoundScene.");
             foreach (var enemy in enemies)
@@ -54,11 +55,6 @@ namespace PruebaSonido.Audio.Editor
             var events = AnimationUtility.GetAnimationEvents(clip).Where(e => e.functionName == method).ToArray();
             Require(events.Length == 1 && Mathf.Approximately(events[0].time, time),
                 clip.name + ": check timing or duplicates for " + method);
-        }
-
-        private static void Require(bool ok, string message)
-        {
-            if (!ok) throw new InvalidOperationException(message);
         }
     }
 }

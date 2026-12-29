@@ -24,7 +24,7 @@ namespace PruebaSonido.Audio
             }
         }
 
-        // RuntimeManager owns the banks. This check must never load a second copy.
+        // RuntimeManager ya carga los bancos al arrancar. Aquí solo comprobamos la configuración.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void CheckConfiguration()
         {
@@ -36,17 +36,30 @@ namespace PruebaSonido.Audio
             }
         }
 
-        // Only use for finite events. FMOD releases the instance once playback ends.
+        // Al liberar un efecto breve, FMOD deja que suene hasta el final.
         public static void PlayOneShot(EventReference sound, Vector3 position,
-            string parameter = null, float value = 0f, string secondParameter = null, float secondValue = 0f)
+            string parameter = null, float value = 0f)
         {
-            var instance = Start(sound, position, parameter, value, secondParameter, secondValue);
+            var instance = Start(sound, position, parameter, value);
             if (instance.isValid()) instance.release();
         }
 
-        // The caller owns a persistent instance and must call Stop when finished.
+        public static void PlayFootstep(Vector3 position, FloorMaterial material, bool running)
+        {
+            var instance = CreateAndStart(Events.steps, position, "FloorChange", (int)material,
+                "Speed", running ? 1f : 0f);
+            if (instance.isValid()) instance.release();
+        }
+
+        // Para bucles y snapshots guardamos la instancia hasta llamar a Stop.
         public static EventInstance Start(EventReference sound, Vector3 position = default,
-            string parameter = null, float value = 0f, string secondParameter = null, float secondValue = 0f)
+            string parameter = null, float value = 0f)
+        {
+            return CreateAndStart(sound, position, parameter, value);
+        }
+
+        private static EventInstance CreateAndStart(EventReference sound, Vector3 position,
+            string parameter, float value, string secondParameter = null, float secondValue = 0f)
         {
             if (sound.Guid.IsNull)
             {

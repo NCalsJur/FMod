@@ -18,7 +18,7 @@ El 27 de diciembre de 2026 probamos la integración de `db69ae7` en Windows de 6
 
 1. Seguir [la configuración de audio](Audio.md) para localizar el proyecto de FMOD. En una copia del proyecto editable, ejecutar `fmodstudiocl -diagnostic PruebaSonido.fspro` y `fmodstudiocl -build -export-guids PruebaSonido.fspro` desde la carpeta que lo contiene.
 2. Desde la raíz de Unity, ejecutar `python Tools/verify_fmod.py "../../Universidad/Fundamentos_Sonidos/PruebaSonido"` con Python 3.12 o indicar la carpeta de la copia que se acaba de compilar. El script usa la biblioteca estándar y lee los metadatos de Studio 2.03, los GUID exportados y el catálogo del juego.
-3. En Unity, refrescar los bancos de FMOD y abrir SoundScene. Ejecutar **Tools > Audio > Validate Pause Audio** para validar toda la cadena. Se espera un StudioListener, audio nativo sin componentes en la escena, 17 referencias únicas, 25 superficies, cuatro esqueletos, 39 manzanas, dos cofres, seis zonas, 32 emisores y cuatro controles.
+3. En Unity, refrescar los bancos de FMOD y abrir SoundScene. Ejecutar **Tools > Audio > Validate All Audio** en la versión 1.1.0. En la versión 1.0.0, la opción equivalente era **Validate Pause Audio**. Se espera un StudioListener, audio nativo sin componentes en la escena, 17 referencias únicas, 25 superficies, cuatro esqueletos, 39 manzanas, dos cofres, seis zonas, 32 emisores y cuatro controles.
 4. Compilar SoundScene para Windows x64. Comparar los archivos de StreamingAssets con Build/Desktop por SHA-256. En el arranque normal comprobamos la ausencia de errores en el registro del juego y que la biblioteca del juego no contiene Probe30.
 5. Para escuchar la secuencia probada, abrir la grabación de **Evidencias 3.zip**. Los saltos y la rodada empiezan a los 2,7 s. Los pasos se oyen desde el segundo 6, el combate entre 13 y 17 y las recogidas rápidas entre 21 y 29. Las zonas cambian desde el segundo 30 y el menú se abre hacia el 56. El silencio al bajar General a cero es intencionado.
 
@@ -29,3 +29,11 @@ La señal estéreo de 48 kHz duró 67,19 s. FFmpeg midió −22,7 LUFS integrado
 La primera prueba leía MusicZone a los 190 ms, cuando el cambio ya había terminado. Al leer cada fotograma se observaron las cinco transiciones. Se corrigió el muestreo de la prueba. El juego y los bancos permanecieron intactos.
 
 El ensayo usó una copia con entradas simuladas, posiciones controladas, claves de preferencias independientes y grabación a WAV. La compilación normal se hizo desde una extracción limpia de Git con los bancos reconstruidos. El proyecto editable de FMOD se conserva fuera de Git. La etiqueta de Unity por sí sola no incluye esos recursos ni los archivos de entrega.
+
+## Revisión de la versión 1.1.0
+
+El 29 de diciembre de 2026 repetimos el recorrido programado en Windows y el reinicio con claves de prueba independientes. Pasaron 74 comprobaciones durante la partida y 19 al reiniciar. Se activaron los 15 eventos y ambos snapshots. Se mantuvo una única instancia de música durante los cambios de zona y se recuperaron los cuatro volúmenes.
+
+En cuatro ejecuciones adicionales pasaron 14 comprobaciones del jugador, 14 de combate, 21 de recogidas y cofres y 44 del escenario. Incluimos la esquiva, los contactos simultáneos, la salida de la cueva y la liberación de instancias. En el editor se ejecutó primero Validate Pause Audio de forma aislada y después Validate All Audio. La segunda opción completó los seis grupos de pruebas.
+
+La grabación de 67,73 s dio −22,8 LUFS y un pico real de −7,1 dBTP, sin saturación. La compilación normal de Windows x64 se hizo desde una extracción limpia. Las pruebas programadas y la captura de audio solo se habilitaron en copias de trabajo. El ejecutable normal se comprobó también con la ventana activada mediante eventos simulados de Windows. Esta revisión no equivale a una partida manual ni a una prueba en otro equipo.

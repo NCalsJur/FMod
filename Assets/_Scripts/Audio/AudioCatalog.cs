@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace PruebaSonido.Audio
 {
-    // One Inspector-editable asset. EventReference serializes the GUID into the player.
+    // El Inspector muestra la ruta del evento y el ejecutable guarda su identificador de FMOD.
     public sealed class AudioCatalog : ScriptableObject
     {
         [Header("Characters")]

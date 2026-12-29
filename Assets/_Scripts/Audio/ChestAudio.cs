@@ -5,7 +5,7 @@ namespace PruebaSonido.Audio
     [DisallowMultipleComponent, RequireComponent(typeof(Animator))]
     public sealed class ChestAudio : MonoBehaviour
     {
-        // Only the non-looping Open clip sends this event, when the lid first moves.
+        // El clip Open envía el evento una vez, justo cuando empieza a moverse la tapa.
         public void OnLidOpening()
         {
             if (isActiveAndEnabled)

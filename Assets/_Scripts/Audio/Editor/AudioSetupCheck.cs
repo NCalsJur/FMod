@@ -4,25 +4,18 @@ using System.Linq;
 using FMODUnity;
 using UnityEditor;
 using UnityEngine;
-using UnityEngine.SceneManagement;
+using static PruebaSonido.Audio.Editor.AudioChecks;
 
 namespace PruebaSonido.Audio.Editor
 {
-    // Run from the menu with SoundScene open, or with -executeMethod in batch mode.
     public static class AudioSetupCheck
     {
-        private const string ScenePath = "Assets/Scenes/SoundScene.unity";
-
         [MenuItem("Tools/Audio/Validate SoundScene")]
         public static void Validate()
         {
             var first = EditorBuildSettings.scenes.FirstOrDefault(scene => scene.enabled);
             Require(first != null && first.path == ScenePath, "SoundScene must be the first enabled build scene.");
-            if (Application.isBatchMode && !Application.isPlaying)
-                UnityEditor.SceneManagement.EditorSceneManager.OpenScene(ScenePath);
-
-            var scene = SceneManager.GetActiveScene();
-            Require(scene.path == ScenePath, "Open SoundScene to run this check.");
+            var scene = RequireScene();
             var roots = scene.GetRootGameObjects();
             var listeners = roots.SelectMany(root => root.GetComponentsInChildren<StudioListener>(true)).ToArray();
             Require(listeners.Length == 1 && listeners[0].isActiveAndEnabled && Camera.main &&
@@ -56,11 +49,6 @@ namespace PruebaSonido.Audio.Editor
                 Require(guids.Add(entry.Guid), "Duplicate FMOD reference: " + field.Name);
             }
             Debug.Log($"SoundScene validated: one StudioListener, no native audio components, five bank files, {guids.Count} FMOD references.");
-        }
-
-        private static void Require(bool condition, string message)
-        {
-            if (!condition) throw new InvalidOperationException(message);
         }
     }
 }
