@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace PruebaSonido.Audio
 {
-    // Order matches the labels of Zone and the automation points of MusicZone.
+    // Zone y MusicZone comparten el orden de las seis zonas.
     public enum SoundZone { Inicio, Bosque, Cementerio, Mercado, Plantacion, Pozo }
 
     [DisallowMultipleComponent]
@@ -46,7 +46,7 @@ namespace PruebaSonido.Audio
 
             var position = player.position;
             current = ZoneAt(position);
-            // Set the initial mix immediately, including when spawning away from Inicio.
+            // Empezamos con la mezcla de la zona en la que aparece el jugador.
             ambience = GameAudio.Start(GameAudio.Events.zoneAmbience, position, "Zone", (int)current);
             music = GameAudio.Start(GameAudio.Events.dynamicMusic, position, "MusicZone", (int)current);
             UpdateCave(position);
@@ -62,15 +62,18 @@ namespace PruebaSonido.Audio
 
             var position = player.position;
             if (ambience.isValid()) ambience.set3DAttributes(RuntimeUtils.To3DAttributes(position));
-            var next = ZoneAt(position);
-            if (next != current)
-            {
-                current = next;
-                if (ambience.isValid()) ambience.setParameterByName("Zone", (int)next);
-                // Keep the same transport and let Studio's Seek modulator interpolate the mix.
-                if (music.isValid()) music.setParameterByName("MusicZone", (int)next, false);
-            }
+            UpdateZone(ZoneAt(position));
             UpdateCave(position);
+        }
+
+        private void UpdateZone(SoundZone next)
+        {
+            if (next == current) return;
+            current = next;
+            if (ambience.isValid()) ambience.setParameterByName("Zone", (int)next);
+
+            // Mantenemos el compás. Seek cambia los instrumentos sin reiniciar la música.
+            if (music.isValid()) music.setParameterByName("MusicZone", (int)next, false);
         }
 
         private void UpdateCave(Vector2 position)
