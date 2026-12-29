@@ -4,6 +4,7 @@ using FMODUnity;
 using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
+using static PruebaSonido.Audio.Editor.AudioChecks;
 
 namespace PruebaSonido.Audio.Editor
 {
@@ -12,10 +13,10 @@ namespace PruebaSonido.Audio.Editor
         [MenuItem("Tools/Audio/Validate Environment Audio")]
         public static void Validate()
         {
-            CollectiblesAudioCheck.Validate();
+            RequireScene();
             var zones = Object.FindObjectsByType<EnvironmentAudio>(FindObjectsSortMode.None).Single();
             var emitters = Object.FindObjectsByType<EnvironmentEmitters>(FindObjectsSortMode.None).Single();
-            var player = Object.FindFirstObjectByType<PlayerController>().transform;
+            var player = RequirePlayer().transform;
             foreach (var component in new MonoBehaviour[] { zones, emitters })
                 Require(component.isActiveAndEnabled &&
                     new SerializedObject(component).FindProperty("player").objectReferenceValue == player,
@@ -75,11 +76,6 @@ namespace PruebaSonido.Audio.Editor
             Require(counts[(int)EnvironmentEmitters.Kind.Torch] == 5, "Check all five torches.");
             Debug.Log($"Environment audio validated: 6 zones, 12 positions, {sources.arraySize} sources, " +
                 "DynamicMusic and Cave.");
-        }
-
-        private static void Require(bool ok, string message)
-        {
-            if (!ok) throw new InvalidOperationException(message);
         }
     }
 }

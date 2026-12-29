@@ -5,6 +5,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using Object = UnityEngine.Object;
+using static PruebaSonido.Audio.Editor.AudioChecks;
 
 namespace PruebaSonido.Audio.Editor
 {
@@ -13,8 +14,8 @@ namespace PruebaSonido.Audio.Editor
         [MenuItem("Tools/Audio/Validate Player Audio")]
         public static void Validate()
         {
-            AudioSetupCheck.Validate();
-            var actor = Object.FindFirstObjectByType<PlayerController>();
+            RequireScene();
+            var actor = RequirePlayer();
             var audio = actor.GetComponentsInChildren<PlayerAudio>(true);
             Require(audio.Length == 1 && audio[0].isActiveAndEnabled, "Expected one active PlayerAudio.");
             Require(!actor.GetComponentsInChildren<StudioEventEmitter>(true)
@@ -55,11 +56,6 @@ namespace PruebaSonido.Audio.Editor
         {
             var parameter = sound.LocalParameters.Single(p => p.Name == name);
             Require(parameter.Labels.SequenceEqual(labels), "Unexpected label order for " + name);
-        }
-
-        private static void Require(bool ok, string message)
-        {
-            if (!ok) throw new InvalidOperationException(message);
         }
     }
 }

@@ -17,6 +17,12 @@ namespace PruebaSonido.Audio
             public Vector2 offset;
             public Vector3 Position => anchor.position + (Vector3)offset;
 
+            private const float PlantDistance = 1.15f;
+            private const float PlantResetDistance = 1.65f;
+            private const float CricketDistance = 9f;
+            private const float MinCricketInterval = 3f;
+            private const float MaxCricketInterval = 7f;
+
             private EventInstance loop;
             private bool active, nearby;
             private float nextCall;
@@ -39,13 +45,19 @@ namespace PruebaSonido.Audio
             private void StartLoop(EventReference sound)
             {
                 loop = GameAudio.Start(sound, Position);
-                // Repeated torches and gusts should not play in lockstep.
                 if (loop.isValid() && (kind == Kind.Torch || kind == Kind.Wind))
-                {
-                    loop.getDescription(out var description);
-                    description.getLength(out int length);
-                    if (length > 0) loop.setTimelinePosition(Mathf.FloorToInt(Mathf.Repeat(Position.x * .37f, 1f) * length));
-                }
+                    OffsetLoopStart();
+            }
+
+            private void OffsetLoopStart()
+            {
+                // La posición reparte los inicios para que dos antorchas no crepiten al unísono.
+                loop.getDescription(out var description);
+                description.getLength(out int length);
+                if (length <= 0) return;
+
+                float phase = Mathf.Repeat(Position.x * .37f, 1f);
+                loop.setTimelinePosition(Mathf.FloorToInt(phase * length));
             }
 
             public void Tick(Vector2 playerPosition, System.Random random)
@@ -56,26 +68,30 @@ namespace PruebaSonido.Audio
                     return;
                 }
                 if (!active) Begin(random);
-                if (kind == Kind.Plants)
-                {
-                    float distance = Vector2.Distance(playerPosition, Position);
-                    if (!nearby && distance < 1.15f)
-                    {
-                        nearby = true;
-                        GameAudio.PlayOneShot(GameAudio.Events.plants, Position);
-                    }
-                    else if (distance > 1.65f) nearby = false;
-                }
-                else if (kind == Kind.Crickets)
-                {
-                    if (Time.time >= nextCall)
-                    {
-                        nextCall = Time.time + 3f + 4f * (float)random.NextDouble();
-                        if (Vector2.Distance(playerPosition, Position) < 9f)
-                            GameAudio.PlayOneShot(GameAudio.Events.crickets, Position);
-                    }
-                }
+                if (kind == Kind.Plants) UpdatePlant(playerPosition);
+                else if (kind == Kind.Crickets) UpdateCrickets(playerPosition, random);
                 else if (loop.isValid()) loop.set3DAttributes(RuntimeUtils.To3DAttributes(Position));
+            }
+
+            private void UpdatePlant(Vector2 playerPosition)
+            {
+                // El jugador debe alejarse un poco más para volver a hacer sonar las hojas.
+                float distance = Vector2.Distance(playerPosition, Position);
+                if (distance > PlantResetDistance) nearby = false;
+                if (nearby || distance >= PlantDistance) return;
+
+                nearby = true;
+                GameAudio.PlayOneShot(GameAudio.Events.plants, Position);
+            }
+
+            private void UpdateCrickets(Vector2 playerPosition, System.Random random)
+            {
+                if (Time.time < nextCall) return;
+                float interval = MinCricketInterval +
+                    (MaxCricketInterval - MinCricketInterval) * (float)random.NextDouble();
+                nextCall = Time.time + interval;
+                if (Vector2.Distance(playerPosition, Position) < CricketDistance)
+                    GameAudio.PlayOneShot(GameAudio.Events.crickets, Position);
             }
 
             public void End()

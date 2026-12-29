@@ -9,6 +9,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
 using UnityEngine.UI;
 using Object = UnityEngine.Object;
+using static PruebaSonido.Audio.Editor.AudioChecks;
 
 namespace PruebaSonido.Audio.Editor
 {
@@ -17,7 +18,7 @@ namespace PruebaSonido.Audio.Editor
         [MenuItem("Tools/Audio/Validate Pause Audio")]
         public static void Validate()
         {
-            EnvironmentAudioCheck.Validate();
+            RequireScene();
             var menu = Object.FindObjectsByType<PauseAudioMenu>(FindObjectsSortMode.None).Single();
             var events = Object.FindObjectsByType<EventSystem>(FindObjectsSortMode.None).Single();
             Require(events.isActiveAndEnabled && events.GetComponent<InputSystemUIInputModule>().isActiveAndEnabled,
@@ -66,11 +67,6 @@ namespace PruebaSonido.Audio.Editor
                 EventManager.EventFromGUID(sounds.openMenu.Guid).IsOneShot &&
                 EventManager.EventFromGUID(sounds.closeMenu.Guid).IsOneShot, "Check Pause, Open and Close in FMOD.");
             Debug.Log("Pause audio validated: 4 sliders, 4 buses, 2 buttons, UI input, Pause, Open and Close.");
-        }
-
-        private static void Require(bool ok, string message)
-        {
-            if (!ok) throw new InvalidOperationException(message);
         }
     }
 }
